@@ -1,8 +1,8 @@
 # Architecture decision records
 
 One file per architecturally significant decision. A decision belongs here if
-reversing it would be expensive, if it constrains later choices, or if somebody
-six months from now would reasonably ask "why on earth is it like this?"
+it is expensive to reverse or if it constrains later choices. It also belongs
+here if somebody six months from now would ask "why on earth is it like this?"
 
 Numbering is sequential and permanent. Titles are kebab-case.
 
@@ -26,9 +26,9 @@ explaining what changed. If the original decision survives, the status returns t
 `decided` and the reconsideration stays as part of the record.
 
 **Superseding** creates a new ADR that links back via `Supersedes:`. The old one
-moves to `superseded` with a forward link. Do not edit a superseded ADR's
-reasoning — it was true when written, and the record of a wrong turn is worth as
-much as the record of a right one.
+moves to `superseded` with a forward link. Keep a superseded ADR's
+reasoning as it is. It was true when written. The record of a wrong turn is worth
+as much as the record of a right one.
 
 ## Sections
 
@@ -36,20 +36,20 @@ Every ADR carries four, in this order:
 
 1. **Problem** — what forced a decision. Enough context to judge it later
 2. **Options considered** — with honest trade-offs. An ADR without rejected
-   options is an assertion, not a record. Include the option you would have taken
+   options is an assertion, not a record. Include the option you would take
    under different constraints
 3. **Decision** — what was chosen and why, referring back to the trade-offs
 4. **Reconsider this if** — the conditions that would make this wrong
 
-That fourth section is what makes the record useful rather than decorative. A
-collaborator with no memory of the decision needs a stated condition for
-reopening it; without one, every settled question is re-arguable and eventually
-gets re-argued.
+That fourth section makes the record useful rather than decorative. A
+collaborator with no memory of the decision needs a stated condition to reopen
+it. Without one, every settled question is open to argument, and eventually
+somebody argues it again.
 
 **Most ADRs are written at step 7**, from what the journey actually taught, not
-before it. The exception is a decision that has to be settled *to* build — those
-arrive through a conversation during the journey, and the alternatives presented
-in that conversation are this document's *Options considered*.
+before it. The exception is a decision that has to be settled *to* build. Those
+arrive through a conversation during the journey. The alternatives presented in
+that conversation are this document's *Options considered*.
 
 ## Index
 

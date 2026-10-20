@@ -4,17 +4,17 @@ Rules learned by getting them wrong, and settled decisions too small for an
 [ADR](adr/README.md). One place to look before writing code with a shape somebody
 has already paid for.
 
-**This is not the plan and not the rationale.** What is being built next is
-[`roadmap.md`](roadmap.md); why the architecture is shaped as it is, is an ADR;
-what a screen must do is a [journey](journeys/README.md). A rule earns a place
+**This is not the plan and not the rationale.** What gets built next is
+[`roadmap.md`](roadmap.md). Why the architecture is shaped as it is, is an ADR.
+What a screen must do is a [journey](journeys/README.md). A rule earns a place
 here when it is **actionable in advance** and would otherwise be re-learned.
 
 **Provenance is marked.** `[inherited]` came with the method — paid for
 elsewhere, kept because it kept recurring. Everything else carries the journey
 that produced it, which is the pointer into `git log` where the narrative lives.
 A rule that survives contact with this project can drop its `[inherited]` mark
-and take a journey citation instead; one that turns out not to apply here should
-be deleted rather than carried.
+and take a journey citation instead. Delete a rule that turns out not to apply
+here, rather than carry it.
 
 | Group | For when you are |
 |---|---|
@@ -50,7 +50,7 @@ is the same thing as a convention. Ask inside the function each path already
 funnels through, not at the top of three callers.
 
 **Instrumentation should be structural, not remembered.** [inherited] Make the
-only way to do the thing be the way that records it — then "definition of done
+only way to do the thing be the way that records it. Then "definition of done
 includes emitting metrics" stops depending on discipline.
 
 **Each of these deserves a static half.** A runtime guard only fires on a path
@@ -66,7 +66,7 @@ application is actually refused by it.** [inherited] "The database refused" and
 believed.** [inherited] Every static check should walk its subject **and** assert
 it found something.
 
-**A predicate nobody satisfies is a predicate nobody has tested.** [inherited] A
+**A predicate nobody satisfies is a predicate nobody tested.** [inherited] A
 guard written before anybody fails it is a guard whose call sites nothing checks.
 The journey that first makes it return false has to go back over the call sites
 rather than trust that they ask.
@@ -90,8 +90,8 @@ can trust — and the fallback is what stops you noticing.** [inherited]
 in disguise.** [inherited] **A setting that selects an identity or a credential
 gets no default.**
 
-**A tool that tolerates a bad input gracefully is not a check on that input, and
-the graceful handling is what hides the need for one.** [inherited]
+**A tool that tolerates a bad input gracefully is not a check on that input.
+The graceful handling hides the need for one.** [inherited]
 
 **Catching a builtin exception around a call catches everything inside that
 call.** [inherited] One exception type per meaning.
@@ -111,9 +111,9 @@ rather than merely untrue.** [inherited]
 **Two numbers that can disagree eventually do.** [inherited] Derive the second
 from the first.
 
-**Prefer a witness to a boolean.** [inherited] A function returning *the first
-date two windows both claim* gives the layer above something to say; one
-returning `true` forces it to invent the explanation. Derive the boolean from the
+**Prefer a witness to a boolean.** [inherited] Take a function that returns *the first
+date two windows both claim*. It gives the layer above something to say. One
+that returns `true` forces it to invent the explanation. Derive the boolean from the
 witness, never the reverse, or the caller that needs the value re-derives it.
 
 ## Placement and layering
@@ -129,7 +129,7 @@ nothing structural forcing the two to agree. [inherited]
 
 **A rule reachable only through a route is a rule tested only through a route,
 and usually not at all.** [inherited] When a refusal has no test, look at what you
-would have to build to reach it — the answer names the layer it is trapped in.
+would have to build to reach it. The answer names the layer it is trapped in.
 
 ## One spelling of a fact
 
@@ -152,7 +152,7 @@ with it.** [inherited]
 
 ## Boundaries
 
-**An exogenous file is somebody else's document; what you build from it is
+**An exogenous file is the document of somebody else. What you build from it is
 yours.** [inherited] Parse at the edge into your own types. Letting the incoming
 shape *be* the model means every upstream change is a change to your domain.
 
@@ -160,17 +160,17 @@ shape *be* the model means every upstream change is a change to your domain.
 collision arrives later as a bug in something unrelated. [inherited]
 
 **Deciding and doing belong in separate functions in separate layers.**
-[inherited] It is what makes a preview possible at all — and the unplanned
-benefit is that the write can *re-decide* against the world rather than replay a
-stale judgement, turning a race into a state that cannot be reached.
+[inherited] It is what makes a preview possible at all. The unplanned benefit is
+that the write can *re-decide* against the world, rather than replay a stale
+judgement. That turns a race into a state that cannot be reached.
 
 **A vendored boundary holds only if something fails the build when it is
-breached.** [inherited] The design system is the recurring case: the application
+breached.** [inherited] The design system is the recurring case. The application
 may reference tokens and may not define them, so no literal colour, type, spacing
-or radius appears outside the vendored directory — and a static check asserts
-both that, and that nothing inside the directory reaches out. A boundary
-maintained by everybody remembering is one that two commits eventually breach,
-and the breach is invisible because each one looks reasonable on its own.
+or radius appears outside the vendored directory. A static check asserts that,
+and that nothing inside the directory reaches outside it. Two commits eventually
+breach a boundary that relies on everybody to remember it. The breach is
+invisible, because each one looks reasonable on its own.
 
 ## Tests and fixtures
 
@@ -189,20 +189,20 @@ from the real scale.
 **Real input data earns its place immediately.** [inherited] Invented data is
 uniform in the ways real data is not, and the irregularities are the test.
 
-**An assertion written before the code can require schema, and that is the right
+**An assertion written before the code can need schema, and that is the right
 direction.** [inherited]
 
 ## Changing code that works
 
-**When logic becomes shared, ask what the first caller was handling that the new
-ones now are not.** [inherited] Error handling left at the original call site is
+**When logic becomes shared, ask what the first caller handled that the new
+ones now do not.** [inherited] Error handling left at the original call site is
 invisible in review, because each caller reads correctly on its own.
 
 **A decision that is correct by accident survives until the second case, and then
 it is wrong rather than incomplete.** [inherited] Derive rather than add a branch.
 
 **When a rule's subject disappears, the question is not whether to delete the
-rule but what the rule was protecting against.** [inherited]
+rule but what the rule protected against.** [inherited]
 
 **Renaming a constant to another constant is not parameterising it.** [inherited]
 One variable every name derives from is the same work once and none afterwards.
@@ -237,22 +237,22 @@ exactly backwards, and it looks healthy.
 
 **A number somebody typed does not belong in a proof.** [inherited] A policy
 limit wired into a feasibility argument stops being a limit and becomes a proof
-that the work is impossible. **The tell is that the refusal has no lever in it** —
-nobody can act their way out of it, and the person who could fix it is told about
+that the work is impossible. **The tell is that the refusal has no lever in it.**
+Nobody can act their way out of it. The person who could fix it is told about
 the wrong thing.
 
-**One word must not acquire a third meaning.** [inherited] Recognise the
-collision while it is still free to avoid; see [`glossary.md`](glossary.md).
+**One word must not get a third meaning.** [inherited] Recognise the
+collision while it is still free to avoid. See [`glossary.md`](glossary.md).
 
 **Provenance does not earn a noun.** [inherited] A thing that arrived by import
-and a thing that was typed are the same thing meaning the same thing, so how it
+and a thing that was typed are the same thing, with the same meaning. So how it
 arrived is a field and not vocabulary.
 
 ---
 
 ## Settled decisions without an ADR
 
-Decided, in force, and too small or too self-evident to have earned their own
+Decided, in force, and too small or too self-evident to earn their own
 record. Anything here that later grows a rejected option worth arguing becomes an
 ADR.
 

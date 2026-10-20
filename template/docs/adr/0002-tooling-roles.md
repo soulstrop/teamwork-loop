@@ -7,13 +7,13 @@
 
 *Written at step 0, after [ADR 0001](0001-what-kind-of-project-this-is.md) — the
 kind of project sets how much rigour these roles need. The Problem and the
-requirements are the method's; the Options and Decision are this project's.*
+requirements are the method's. The Options and Decision are this project's.*
 
 ## Problem
 
-The method depends on four jobs being done and does not care what does them. What
-it does care about is that each is done by *something named*, because the
-alternative in every case is a hand-built command that is correct on one machine.
+The method depends on four jobs, and does not care what does them. It does care
+that each is done by *something named*. The alternative in every case is a
+hand-built command that is correct on one machine.
 
 | Role | Has to provide |
 |---|---|
@@ -27,17 +27,17 @@ One tool may fill several. What matters is that none of them is *nobody*.
 Three requirements come with the roles and do not vary by project:
 
 **Run the task, not the tool it wraps.** A test runner invoked by hand points at
-whatever database the shell was holding; a migration tool invoked by hand runs as
-whatever role the shell was holding. The task carries what makes the command
-correct and a hand-built invocation drops it silently. It also costs fewer
-retries, which matters when an agent is running the commands.
+whatever database the shell held. A migration tool invoked by hand runs as
+whatever role the shell held. The task carries what makes the command correct,
+and a hand-built invocation drops it silently. It also costs fewer retries, which
+matters when an agent runs the commands.
 
 **If a task's flags are wrong, fix the task.** Working around it puts a second
-spelling of the command in somebody's shell history, where nothing reviews it.
+spelling of the command in the shell history of somebody, where nothing reviews it.
 
 **Builds resolve against a lockfile in an isolated environment.** A build that
-works because of what is installed globally is reproducible by accident, and it
-stops being reproducible on the day the machine changes rather than the code.
+works because of what is installed globally is reproducible by accident. It stops
+being reproducible on the day the machine changes rather than the code.
 
 ## Options considered
 
@@ -71,20 +71,19 @@ it. At minimum:
 | Lint and type checks | The cheap half, and the half skipped by hand |
 | The fast test lane | The logic, without the slow dependencies |
 | **The journey end-to-end tests** | The definition of done for the unit of work |
-| Documentation cross-references | A renamed file breaks links silently; a link checker is the only reader that notices |
+| Documentation cross-references | A renamed file breaks links silently. A link checker is the only reader that notices |
 | Schema or contract drift | Wherever the code's model of a thing and the thing itself can disagree |
 
 `check` is the subset that runs while working: the above minus anything needing a
 browser or a built artifact.
 
 **A gate says nothing about what it does not look at.** Anything outside its
-reach is a gap to close with a task that refuses, not a line in a document — and
-the gaps are found by asking, of each failure that gets through, which task
-should have caught it.
+reach is a gap to close with a task that refuses, not a line in a document. To
+find the gaps, ask of each failure that gets through which task should catch it.
 
 ## Reconsider this if
 
-- A role is being filled by two tools that disagree, which is the state this
+- Two tools that disagree fill one role, which is the state this
   record exists to prevent
 - The gate is slow enough that people run the subset and ship on that
 - A second environment appears that the environment manager cannot express

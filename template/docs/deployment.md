@@ -3,10 +3,10 @@
 *Conditional — delete this file unless there is somewhere to deploy.*
 
 The procedure, the environments, and the runbook. **The shape and the reasoning
-behind it belong in an ADR**; this document is what somebody does.
+behind it belong in an ADR**. This document is what somebody does.
 
-**Say what is real.** An environment the scripts support but nobody has deployed
-to is not a working deploy — a deploy task nobody has run is a deploy task that
+**Say what is real.** An environment the scripts support but nobody deployed to
+is not a working deploy. A deploy task that nobody ran is a deploy task that
 does not work. Name which environments are real and which are aspirational, at
 the top, where somebody about to rely on one will read it.
 
@@ -16,14 +16,14 @@ the top, where somebody about to rely on one will read it.
 |---|---|---|---|
 | | | | |
 
-*Configuration should be driven by one variable per concern, so that one task
-definition serves a local socket, a CI container and a remote host without
+*Drive configuration by one variable per concern. Then one task definition
+serves a local socket, a CI container and a remote host without
 branching. Nothing in the application should know which environment it got.*
 
-*Where deployed values come from is one seam and the application should not be
-able to see it — see the secrets prior in the toolchain default. A committed map
-holding paths and no values is what makes moving to a different store a change to
-one block rather than to every script.*
+*Where deployed values come from is one seam, and the application should not
+see it. See the secrets prior in the toolchain default. A committed map holding
+paths and no values makes a move to a different store a change to one block,
+not to every script.*
 
 ## Local setup
 
@@ -51,8 +51,8 @@ one day.*
   anything to migrate.
 - **Activate atomically**, and record what was there before.
 - **Health check, and roll back on failure.** The health check has to compare
-  something the artifact knows against something the deployed state reports —
-  otherwise it confirms only that a process started, and a migration pointed at
+  something the artifact knows against something the deployed state reports.
+  Otherwise it confirms only that a process started, and a migration pointed at
   the wrong target exits zero.
 
 *Prune old releases **after** the health check. A release directory deleted while
@@ -62,9 +62,8 @@ it is still the rollback target is a rollback that cannot happen.*
 
 *What it does, what it deliberately does not do, and what is not reversible.*
 
-*A rollback should need nothing it does not already have on disk — no build, no
-network — because those are the two things least likely to work at the moment a
-rollback is happening. **A failed rollback should change nothing.***
+*A rollback should need nothing it does not already have on disk: no build, no
+network. Those are the two things least likely to work during a rollback. **A failed rollback should change nothing.***
 
 *State plainly whether data or schema is rolled back. Usually it is not, and the
 discipline that makes that safe is forward-compatible migrations: add before
@@ -77,8 +76,8 @@ writing, drop a release after the code stopped reading.*
 *One section per thing that goes wrong, written to be read at 3am by somebody
 who did not build it. Start with the signal, not the cause.*
 
-**Leave a section empty until it has been rehearsed, and say so.** A procedure
-nobody has run is fiction, and fiction in a runbook is worse than a gap because
+**Leave a section empty until it is rehearsed, and say so.** A procedure
+that nobody ran is fiction, and fiction in a runbook is worse than a gap because
 somebody will follow it. Backups in particular are verified by restoring them,
 not by a job that reports success.
 
@@ -86,8 +85,8 @@ not by a job that reports success.
 
 ## *(It is slow)*
 
-*Name which measurements trend with load and which have a hard budget — for the
-first, only the trend means anything; for the second, a single value does.*
+*Name which measurements trend with load and which have a hard budget. For the
+first, only the trend means anything. For the second, a single value does.*
 
 ## *(Still to be written at first production deploy)*
 

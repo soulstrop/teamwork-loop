@@ -1,13 +1,13 @@
 # Glossary
 
 The domain language, and what each word means **in which context**. A word often
-means one thing in the schema and a narrower thing in the domain; that is usually
-deliberate, and where it is not, this says so.
+means one thing in the schema and a narrower thing in the domain. That is usually
+deliberate. Where it is not, this says so.
 
-**Why this document exists.** More than one defect is a naming problem wearing a
-bug's clothes — a key colliding with a method name, a code unique at the wrong
-scope, a word that quietly acquired a third meaning. The rule is
-[one word must not acquire a third meaning](design-notes.md#modelling); this is
+**Why this document exists.** More than one defect is a naming problem dressed as
+a bug. Examples are a key that collides with a method name, a code unique at
+the wrong scope, a word that quietly got a third meaning. The rule is
+[one word must not get a third meaning](design-notes.md#modelling). This is
 where you check before spending the second.
 
 **Rejected names are part of the record.** A name considered and turned down is
@@ -27,9 +27,9 @@ constraint that still holds.
 ## Words that mean different things in different places
 
 *The most valuable section and the one that stays empty longest, because a
-collision has to be noticed before it can be written down. When one is found
-while it is still free to avoid, that is the win — the entry costs a line and the
-unpicking costs a journey.*
+collision has to be noticed before it can be written down. The win is to find one
+while it is still free to avoid. The entry costs a line, and the unpicking costs
+a journey.*
 
 ## The domain
 
@@ -40,8 +40,8 @@ matters — what it is **not**.*
 ## Words about the work, not the system
 
 These name how the work is done rather than what it does. They are here for the
-same reason as everything above: they are precise, they could drift, and some of
-them collide with words a codebase has already taken.
+same reason as everything above. They are precise, they could drift, and some of
+them collide with words a codebase already took.
 
 **Journey.** One actor completing one goal end to end. The unit of
 implementation, and the thing a numbered document and a numbered E2E both refer
@@ -50,13 +50,13 @@ to.
 **Journey loop.** The eight steps, once per journey. Step 8 is what feeds back
 into the plan.
 
-**Release loop.** The two units that end a release — **the clean-up** and **the
-layer pass** — each closed by step 8, so what they find reaches the plan for the
-releases still to come.
+**Release loop.** The two units that end a release, **the clean-up** and **the
+layer pass**. Each is closed by step 8, so what they find reaches the plan for
+the releases still to come.
 
 **Clean-up list.** The current release's list, in [`roadmap.md`](roadmap.md), of
 work too small to deserve a journey and belonging to no other one. Filled from
-handoff residue; emptied by **the clean-up**, the journey-sized unit after the
+handoff residue. Emptied by **the clean-up**, the journey-sized unit after the
 release's last journey.
 
 **Layer pass.** The last unit of a release: simplification read by layer rather
@@ -84,8 +84,8 @@ definition, something with no home. Worked to zero by **the residue loop** in
 
 **Handoff.** The current unit's register of what is not yet done or not yet
 routed. **Shrinking it to nothing is the objective of the unit of work**, so it
-gets shorter every session; the file is deleted because there is nothing left in
-it, rather than deleted to declare the journey over. Revised in place, never
+gets shorter every session. The file is deleted because nothing is left in it,
+not to declare the journey over. Revised in place, never
 appended to. See [`handoff/README.md`](handoff/README.md).
 
 **Step 0.** Project initialisation. Not a journey: no actor, and nothing an E2E
@@ -99,7 +99,7 @@ being a rule. The dials, and what each kind sets them to, are in
 allowed past.
 
 **Witness.** A value that explains a verdict rather than asserting it — the date
-two windows both claim, rather than "they overlap". Prefer returning one; derive
+two windows both claim, rather than "they overlap". Prefer to return one, and derive
 the boolean from it.
 
 ## Names considered and rejected

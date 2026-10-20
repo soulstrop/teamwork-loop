@@ -5,14 +5,14 @@ stealing, personal data, money, or accepts input from somebody untrusted. Delete
 it until then, and note that three of those four are also escalation triggers in
 [ADR 0001](adr/0001-what-kind-of-project-this-is.md).*
 
-**The job:** what is being protected, from whom, where the trust boundaries are,
-and — the part that is usually missing — **what is deliberately not defended
-against**.
+**The job:** what is protected, from whom, and where the trust boundaries are.
+Also **what is deliberately not defended against**, which is the part usually
+missing.
 
 **Not the job:** how a control is implemented. That is an ADR if the choice was
-significant, a [design note](design-notes.md) if it is a rule for writing similar
-code, and otherwise the code itself. This document says what must hold; the code
-says how.
+significant. It is a [design note](design-notes.md) if it is a rule for writing
+similar code, and otherwise the code itself. This document says what must hold.
+The code says how.
 
 ## What is worth stealing here
 
@@ -32,7 +32,7 @@ secret" are, and they have different attackers.*
 - **A legitimate user acting outside their scope** — the largest category by
   incident count, and the one an access model either prevents structurally or
   does not prevent.
-- **Somebody who has compromised one component**, asking what that buys them.
+- **Somebody who compromised one component**, asking what that buys them.
   This is the question that justifies splitting credentials.
 - **An insider with database access**, which is the case audit trails exist for
   and controls in application code do not touch.
@@ -54,8 +54,8 @@ refuse — see [design notes](design-notes.md#make-the-door-refuse).*
 | | | |
 
 **The third column is the one that matters.** A control in application code is
-one code path away from being bypassed; a control the store enforces is not. A
-control at a door every write passes through holds; a helper every caller is
+one code path away from being bypassed. A control the store enforces is not. A
+control at a door every write passes through holds. A helper every caller is
 supposed to call is a convention.
 
 ## What is accepted, and why
@@ -77,9 +77,9 @@ structurally unable to do.*
 *Two rules that generalise:*
 
 - **A setting that selects an identity or a credential gets no default.** A
-  fallback between two credentials is a security decision wearing the clothes of
-  a convenience — an unset variable silently connecting as the privileged
-  identity is the shape it takes.
+  fallback between two credentials is a security decision dressed as a
+  convenience. It takes the shape of an unset variable that silently connects as
+  the privileged identity.
 - **A configuration mistake that leaves the system looking entirely well must
   fail at startup**, because nothing later will report it.
 

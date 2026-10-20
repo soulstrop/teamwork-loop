@@ -3,8 +3,8 @@
 *Conditional — earns its place when somebody who is not a developer will report a
 problem. Before there are users there is nothing to reproduce.*
 
-**The job:** capturing enough of what led to a moment that somebody can
-reconstruct it — the state a journey was in, what the person was trying to do,
+**The job:** capture enough of what led to a moment that somebody can
+reconstruct it. That is the state a journey was in, what the person tried to do,
 and where it went wrong.
 
 **Not the job:** [`observability.md`](observability.md), which asks whether the
@@ -16,22 +16,22 @@ real and the difference in **retention** is what keeps them apart — see
 ## A journey has a state machine, and it is already written down
 
 **The journey document's steps are the transitions.** Actor, precondition, steps,
-outcome — that is a state machine described in the actor's vocabulary rather than
-the code's, and it is written before the implementation exists.
+outcome: that is a state machine in the vocabulary of the actor, not of the code.
+It is written before the implementation exists.
 
 Two things follow, and both are worth more than they cost:
 
-**Name the states explicitly in the journey document**, and the same names appear
-in the E2E assertions, in the transition record at runtime, and in what a user
-says when they report a problem. A trail that reads *chose a date → saw three
+**Name the states explicitly in the journey document.** The same names then
+appear in the E2E assertions and in the transition record at runtime. They also
+appear in what a user says when they report a problem. A trail that reads *chose a date → saw three
 options → picked one → was refused* is a trail somebody can act on. One that
 reads in module names is a trail that has to be translated first, by the person
 least able to.
 
 **Record the transitions.** Which states this actor passed through, in order,
 with what carried them across each. A reported problem then arrives with its own
-reproduction, and the gap between *what the user says happened* and *what
-happened* becomes visible rather than inferred.
+reproduction. The gap between *what the user says happened* and *what happened*
+becomes visible rather than inferred.
 
 *A sequence diagram is the natural rendering — see
 [`architecture.md`](architecture.md#diagrams), where the same diagram earns its
@@ -50,7 +50,7 @@ The design points that matter:
 
 - **Capture the trail at press time, from state already held.** Never ask the
   person to reproduce anything. The report you get is the one that costs them ten
-  seconds; anything more and you get silence instead.
+  seconds. Ask for more and you get silence instead.
 - **The narrative and the trail travel together.** Separately, the narrative is a
   complaint and the trail is noise.
 - **Include the build identity** — release, revision, environment. A report
@@ -59,10 +59,10 @@ The design points that matter:
 - **The flag is the retention boundary.** Off by default, on for a stage, and
   turning it off is what stops the collection. That is a cleaner control than a
   policy, because it is a switch somebody can see the state of.
-- **It captures whatever the person was looking at**, which may be somebody
-  else's personal data. State what is included and what is redacted, and treat
-  the store of reports with the same care as the data it quotes — this is the
-  part that is easy to get wrong precisely because the intent is benign.
+- **It captures whatever the person looked at**, which may be personal data
+  of somebody else. State what is included and what is redacted. Treat the store
+  of reports with the same care as the data it quotes. This part is easy to get
+  wrong precisely because the intent is benign.
 
 **Say where reports go.** A feedback channel with no routing becomes a queue
 nobody empties. Each report resolves to a bug, an entry in
@@ -75,8 +75,8 @@ deleted.
 *Architecture-dependent: this is available when the system is event-shaped, and
 does not exist otherwise. Delete this section if it does not apply.*
 
-**Record the events within the span in which an error occurred**, so the sequence
-can be replayed and the state at the moment of failure reconstructed.
+**Record the events within the span in which an error occurred.** Then the
+sequence can be replayed, and the state at the moment of failure reconstructed.
 
 Three things determine whether this is a debugging aid or a trap:
 
@@ -97,7 +97,7 @@ and its readership the narrowest.
 
 ## Four captures, four retention boundaries
 
-The mechanisms overlap; the boundaries are what keep them straight.
+The mechanisms overlap. The boundaries are what keep them straight.
 
 | Capture | Triggered by | Holds | Retained until | Read by |
 |---|---|---|---|---|
@@ -108,11 +108,11 @@ The mechanisms overlap; the boundaries are what keep them straight.
 
 **The third and fourth are the ones with an unusual rule:
 they are deleted when the work item they explain is closed.** Retention tied to a
-work item rather than a clock is what stops a debugging aid becoming an
-unmanaged, unbounded, personal-data-bearing archive — which is the state it
-drifts into by default, because nobody ever has a reason to delete something on a
-particular Tuesday.
+work item rather than a clock stops a debugging aid from becoming an archive.
+That archive is unmanaged, unbounded and full of personal data. It is the state
+the aid drifts into by default. Nobody ever has a reason to delete something on
+a particular Tuesday.
 
 **Write the deletion into the process, not the policy.** Closing the bug deletes
-the capture; if that is manual, it will not happen. This is a case for a task
+the capture. If that is manual, it will not happen. This is a case for a task
 that refuses, or a retention rule the store enforces.

@@ -1,10 +1,9 @@
 # Documentation
 
 Each document has one job, and they cross-reference rather than repeat. A link
-checker should resolve every relative link and heading anchor across the set, so
-a renamed file cannot break them silently — that check belongs in the `ship`
-task, because a cross-reference nothing verifies is a cross-reference that is
-already wrong somewhere.
+checker should resolve every relative link and heading anchor across the set.
+Then a renamed file cannot break them silently. That check belongs in the `ship`
+task. A cross-reference that nothing verifies is already wrong somewhere.
 
 ## Two ways in
 
@@ -20,9 +19,10 @@ window with material that will not be used.
 | Produces | A rewritten plan, ADRs, journey documents | A journey, through the eight-step loop |
 
 **Pointers rather than content is what makes this work.** An implementation
-session starts from one journey document and must be able to reach anything else
-it turns out to need — which is why journey documents *cite* rules rather than
-restating them, and why the roadmap names a journey rather than describing it.
+session starts from one journey document. From there it must be able to reach
+anything else it turns out to need. That is why journey documents *cite* rules
+rather than restating them, and why the roadmap names a journey rather than
+describing it.
 The measure of this set is not how much it holds. It is how little has to be
 loaded before work can start, and how reliably the rest can be found from there.
 
@@ -56,7 +56,7 @@ are also escalation triggers in
 | [`deployment.md`](deployment.md) | There is somewhere to deploy, and a runbook somebody will need at 3am |
 | [`data.md`](data.md) | Somebody who did not write the code has to look after the store |
 | [`security.md`](security.md) | There is a credential worth stealing, personal data, money, or untrusted input |
-| [`observability.md`](observability.md) | Something runs somewhere nobody is watching it |
+| [`observability.md`](observability.md) | Something runs somewhere nobody watches it |
 | [`auditability.md`](auditability.md) | Somebody will ask *who did this*, or an obligation says a record must exist |
 | [`diagnostics.md`](diagnostics.md) | Somebody who is not a developer will report a problem |
 | [`backups.md`](backups.md) | There is data that cannot be regenerated |
@@ -69,36 +69,36 @@ answer different questions and have different readers:
 | | Asks | Reader |
 |---|---|---|
 | `security.md` | What are we protecting, from whom, and what have we chosen not to defend? | Whoever is about to widen a boundary |
-| `observability.md` | Is it healthy, and would this signal change a decision? | Whoever is adding a measurement |
+| `observability.md` | Is it healthy, and would this signal change a decision? | Whoever adds a measurement |
 | `auditability.md` | Who did what, and what obligation says we must know? | Whoever is asked to account for something |
 | `diagnostics.md` | What led to this moment, and can it be reproduced? | Whoever is handed a user's complaint |
-| `backups.md` | What happens when we lose it, and has the restore been rehearsed? | Whoever is having the worst day |
+| `backups.md` | What happens when we lose it, and has the restore been rehearsed? | Whoever has the worst day |
 
 **Three of them capture data at runtime and the mechanisms overlap.** What keeps
-them apart is retention: telemetry expires on a clock, audit on a policy, and a
-diagnostic capture **when the problem it explains is closed** — the only one tied
-to a work item rather than to time. `diagnostics.md` holds that comparison.
+them apart is retention. Telemetry expires on a clock, and audit on a policy. A
+diagnostic capture expires **when the problem it explains is closed**. It is the
+only one tied to a work item rather than to time. `diagnostics.md` holds that comparison.
 
 ## Where a thing goes
 
 The routing question is in [`../CLAUDE.md`](../CLAUDE.md#6-where-a-thing-goes--ask-in-this-order),
 because it has to be in hand at the moment something is learned rather than
-looked up afterwards. This file is the map; that is the rule.
+looked up afterwards. This file is the map. That is the rule.
 
 **History is `git log`.** No committed document records what used to be true. A
 lesson worth carrying forward is captured with a `Lesson:` trailer at the moment
-of insight and then *routed* — the trailer is the capture aid and the ADR, design
+of insight, and then *routed*. The trailer is the capture aid. The ADR, design
 note or plan is the record.
 
-**Generated documents are the exception**, and they are exempt because they
-cannot drift: [`history.md`](history.md) is rebuilt from the log by the `history`
+**Generated documents are the exception**. They are exempt because they
+cannot drift. [`history.md`](history.md) is rebuilt from the log by the `history`
 task and edited by nobody. That is what makes a narrative history compatible with
 the rule above rather than a violation of it.
 
 ## Not in the set
 
-`handoff/` is working state. It is deleted when the journey ships, and an empty
-one is the test that the journey finished — so it is the one place a durable
+`handoff/` holds work in progress. It is deleted when the journey ships. An
+empty one is the test that the journey finished. So it is the one place a durable
 finding must never be left. See [`handoff/README.md`](handoff/README.md).
 
 `inbox/` is a holding area with an expiry: an entry either gets routed or gets
@@ -109,5 +109,5 @@ somebody dropped in `docs/`.
 
 Add a row when a document is added, and delete the row and the file together. A
 document whose row says one job while the file does another is the failure this
-table exists to prevent — and the version that is wrong is always the one nobody
+table exists to prevent. The version that is wrong is always the one nobody
 re-reads.

@@ -20,7 +20,7 @@ is this", and it is the first thing a resuming session should be able to read.*
 
 ## Done
 
-*What has landed, in enough detail that a resuming session does not re-read the
+*What landed, in enough detail that a resuming session does not re-read the
 diff to find out. Name the commits.*
 
 -
@@ -35,10 +35,9 @@ list somebody has to re-derive priorities from.*
 
 ## In-flight state
 
-*Things that are true right now and are not obvious from the tree: a decision
-taken and not yet written up, a workaround in place, a test disabled for a
-reason, something the architecture document currently asserts that the code does
-not do.*
+*Things that are true right now and are not obvious from the tree. For example:
+a decision not yet written up, a workaround in place, or a test disabled for a
+reason. Or a claim the architecture document makes that the code does not keep.*
 
 *Each line here is a candidate for routing at step 8. If one is still true after
 the journey ships, it was never in-flight state — it was knowledge, and it

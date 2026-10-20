@@ -3,7 +3,7 @@
 *Conditional — earns its place the moment there is data that cannot be
 regenerated, which is also an escalation trigger in
 [ADR 0001](adr/0001-what-kind-of-project-this-is.md). Before that, say so here in
-one line and delete the rest: a project whose entire state can be rebuilt by a
+one line and delete the rest. A project whose entire state can be rebuilt by a
 task has a recovery procedure, and it is that task.*
 
 **The job:** what is backed up, how often, where it goes, how long it is kept,
@@ -23,9 +23,9 @@ nobody has, or of the wrong database. Every one of those looks identical from th
 monitoring side, and all four are discovered at the only moment they cannot be
 fixed.
 
-**So a section here stays empty until it has been rehearsed, and says so.** A
-restore procedure nobody has run is fiction, and fiction in a recovery document
-is worse than a gap, because somebody will follow it while under pressure.
+**So a section here stays empty until it is rehearsed, and says so.** A
+restore procedure that nobody ran is fiction. Fiction in a recovery document is
+worse than a gap, because somebody will follow it under pressure.
 
 ## Objectives
 
@@ -34,9 +34,9 @@ is worse than a gap, because somebody will follow it while under pressure.
 | **RPO** — how much work may be lost | | | |
 | **RTO** — how long recovery may take | | | |
 
-*Both columns matter. A target with no measurement beside it is an aspiration,
-and the gap between the two is the thing to know **before** an incident rather
-than during one.*
+*Both columns matter. A target with no measurement beside it is an aspiration.
+The gap between the two is the thing to know **before** an incident rather than
+during one.*
 
 *If they have never been measured, write "unmeasured" rather than a plausible
 number. A number somebody invented is worse than a blank, because it gets
@@ -71,13 +71,12 @@ worth stating:*
 
 ## Encryption and keys
 
-*If the backups are encrypted — and they should be, since they are the least
-guarded copy of everything — then **where the key lives is part of the backup
-policy**.*
+*Backups should be encrypted, since they are the least guarded copy of
+everything. Then **where the key lives is part of the backup policy**.*
 
-*The failure to avoid: a key held only in the system being recovered. State where
-the key is, who can reach it, and how that is tested, because an unreadable
-backup and no backup are the same thing with different paperwork.*
+*The failure to avoid is a key held only in the system under recovery. State
+where the key is, who can reach it, and how that is tested. An unreadable backup
+and no backup are the same thing with different paperwork.*
 
 ## Restoring
 
@@ -86,18 +85,18 @@ backup and no backup are the same thing with different paperwork.*
 *Two things to record from the rehearsal that nobody predicts correctly:*
 
 - **How long it actually took**, end to end, including the parts that are not the
-  restore — locating the copy, provisioning somewhere to put it, the derived data
-  being rebuilt afterwards.
+  restore: finding the copy, provisioning somewhere to put it, and rebuilding the
+  derived data afterwards.
 - **What was inconsistent at the boundary.** Work in flight at the moment the
-  backup was taken is the interesting case: partially completed operations,
-  external side effects that already happened and cannot be undone, anything
-  scheduled that will now run twice or not at all.
+  backup was taken is the interesting case. Look for partially completed
+  operations, and external side effects that already happened and cannot be
+  undone. Look for anything scheduled that will now run twice or not at all.
 
 ## After a restore
 
 *What has to be checked, reconciled or re-run. This is the section that is always
-missing and always needed — a restored system is not a working system until
-somebody has established what it now believes and whether that matches what
+missing and always needed. A restored system is not a working system yet.
+Somebody must first find out what it now believes, and whether that matches what
 happened outside it.*
 
 *Anything irreversible that occurred after the restore point deserves naming
@@ -107,5 +106,5 @@ system will not know it did those things.*
 ## Rehearsal cadence
 
 *When it is next due, and what the last one found. **A restore rehearsed once and
-never again is a restore of a system that no longer exists** — the schema, the
-volume and the dependencies have all moved.*
+never again is a restore of a system that no longer exists.** The schema, the
+volume and the dependencies all moved since.*

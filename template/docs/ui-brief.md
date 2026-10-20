@@ -8,9 +8,9 @@ the interface layer over it. This is an **output**: it stands alone, because its
 reader is not going to read the rest of the set.
 
 *It can run in parallel with implementation, and should. It needs only journey
-outlines and a screen inventory, not finished screens — so draft it early, submit
-it while the first journeys are being built, and aim for designs to land before
-the first screen facing the people the system is for.*
+outlines and a screen inventory, not finished screens. So draft it early, and
+submit it while the first journeys are built. Aim for designs to land before the
+first screen that faces the people the system is for.*
 
 *Until they arrive, build plain functional interface and assert against
 accessible roles and names. That is what makes the designer's output free to
@@ -19,19 +19,19 @@ change without touching tests.*
 ## The visual foundation is not open
 
 **Design decisions are intermediated by a design system.** This project vendors
-one; the application composes its tokens and defines none of them. Colour, type,
+one. The application composes its tokens and defines none of them. Colour, type,
 spacing and the rules governing them are settled there, not here.
 
 *Name the system, where it is vendored, and the ADR that adopted it.*
 
-**What that leaves genuinely open** is everything the design system has never had
-to answer — usually the dense, specific parts of this application that a general
-foundation was never built for. That is where the work is, and it is worth
-listing explicitly so the brief does not read as a request to restyle what is
-already decided.
+**What that leaves genuinely open** is everything the design system never had
+to answer. Usually that is the dense, specific parts of this application that a
+general foundation was never built for. That is where the work is. List it
+explicitly, so the brief does not read as a request to restyle what is already
+decided.
 
 **A token this project needs and the system lacks is a gap in the system**, not
-an exception to it. It is designed here and propagated back; a project-local
+an exception to it. It is designed here and propagated back. A project-local
 token that stays local silently is how one house style becomes two.
 
 *If this project is for a client with their own design system — including an
@@ -39,7 +39,7 @@ implicit one, which is the common case — say so. The token layer is what elici
 it: filled in from their existing material, and every gap is a question for
 somebody on their side.*
 
-## What is being designed
+## What to design
 
 *The system in two paragraphs, for somebody who will never read the code.*
 
@@ -49,10 +49,10 @@ somebody on their side.*
 |---|---|---|
 | | | |
 
-*The third column is what changes designs. Somebody standing up, on a phone, in
-poor signal, using this twice a month is a different problem from somebody at a
-workstation for six hours — and the second is usually what gets designed for by
-default, because it is what the designer is sitting at.*
+*The third column is what changes designs. Take somebody standing up, on a phone,
+in poor signal, who uses this twice a month. That is a different problem from
+somebody at a workstation for six hours. The second usually gets designed for by
+default, because it is what the designer sits at.*
 
 ## Hard constraints
 

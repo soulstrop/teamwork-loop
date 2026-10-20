@@ -1,4 +1,4 @@
-# Demonstrating what is built
+# Showing what is built
 
 *Conditional — delete this file unless the work has to be shown to a room.*
 
@@ -11,8 +11,8 @@ it. [`roadmap.md`](roadmap.md) is what is left.
 
 ## The timing constraint
 
-*Anything that has to happen before the room is sitting down — state that has to
-be built, a window that has to have elapsed, a job that has to have run. If there
+*Anything that has to happen before the room sits down. That can be state to
+build, a window that has to elapse, or a job that has to run first. If there
 is one, it determines the whole shape of the preparation, so it goes first.*
 
 *If there is none, delete this section and say the setup takes minutes.*
@@ -23,8 +23,9 @@ is one, it determines the whole shape of the preparation, so it goes first.*
 
 *Build the demonstration through the application's **own** interface rather than
 by writing state directly. A direct write proves nothing about the paths a person
-uses and can create state the application would have refused — so a failed setup
-run becomes a finding about the release rather than a broken script.*
+uses. It can also create state the application would refuse. Through the
+interface, a failed setup run is a finding about the release, not a broken
+script.*
 
 *Make it disposable and repeatable. A demonstration environment that has to be
 nursed is one that will be broken on the morning it matters.*
@@ -32,12 +33,12 @@ nursed is one that will be broken on the morning it matters.*
 ## Part one — *(the domain)*
 
 *The claim to prove, stated in one line. Then the sequence, each step naming what
-to show and — more importantly — **what to say**, because the point being made is
-rarely visible on the screen.*
+to show and, more importantly, **what to say**. The point made is rarely
+visible on the screen.*
 
-*Prefer the parts that are hard to fake: a rule refusing something, an
-explanation of a decision the system made, real data with its irregularities
-intact.*
+*Prefer the parts that are hard to fake. Examples are a rule that refuses
+something, an explanation of a decision the system made, and real data with its
+irregularities intact.*
 
 ## The seam
 
@@ -52,8 +53,8 @@ worth defending, and the gate.*
 ## Questions you should expect
 
 *The ones that get asked every time, with an honest answer each. **Including the
-uncomfortable ones** — a rehearsed honest answer to the weakest part of the
-system is worth more than avoiding the subject, and the question will be asked
+uncomfortable ones.** A rehearsed honest answer to the weakest part of the
+system is worth more than avoiding the subject. The question will be asked
 regardless.*
 
 **

@@ -6,26 +6,26 @@
 - **Superseded by:** —
 
 *Written at step 0, before anything else. The Problem and the options below come
-with the method; the Decision is this project's. Set the status to `decided` when
+with the method. The Decision is this project's. Set the status to `decided` when
 it is written, and copy the resulting dial settings into the table at the top of
 [`../../CLAUDE.md`](../../CLAUDE.md).*
 
 ## Problem
 
-The method assumes a quality bar and never states it. Deploying every journey,
-testing against real dependencies, asserting accessibility, writing a record for
-every decision — each is correct for something that will run for years in front
-of people who did not choose it, and each is waste on a spike that will be
-deleted in a fortnight.
+The method assumes a quality bar and never states it. Take deploying every
+journey, testing against real dependencies, asserting accessibility, and writing
+a record for every decision. Each is correct for something that will run for
+years in front of people who did not choose it. Each is waste on a spike that
+will be deleted in a fortnight.
 
 A collaborator starting cold cannot infer the bar. **Absence of a rule and
-deliberate omission of a rule look identical from inside a repository**, so
-without this record every session either over-builds a throwaway or under-builds
-a product, and neither mistake announces itself.
+deliberate omission of a rule look identical from inside a repository.** Without
+this record, every session either over-builds a throwaway or under-builds a
+product. Neither mistake announces itself.
 
 The second problem costs more. **A project's kind changes, and almost always in
-one direction:** the spike that demonstrated well becomes the thing that ships,
-carrying every shortcut that was correct when it was a spike and is a defect now.
+one direction.** The spike that made a good demo becomes the thing that ships. It
+carries every shortcut that was correct when it was a spike and is a defect now.
 Nobody decides to promote it — it simply stops being deleted. So this record
 exists as much for its *Reconsider this if* as for its decision.
 
@@ -61,7 +61,7 @@ little per hour and can be dropped.
 ### C. On spec
 
 Built speculatively, in the hope somebody buys it. Has to be demonstrable and
-credible; does not have to be finished.
+credible. Does not have to be finished.
 
 **For:** the honest middle. Polish where a buyer looks and nowhere else.
 Accessibility and a coherent interface are in the first category, because
@@ -108,15 +108,15 @@ Escalation triggers. Each is a moment at which this project has quietly become a
 different kind, and the point of naming them is that nobody announces it.
 
 - Somebody outside the team depends on it running
-- It is demonstrated to a buyer, a user or a stakeholder who takes it seriously
-- It acquires data that cannot be regenerated
-- It acquires a credential worth stealing
+- It is shown to a buyer, a user or a stakeholder who takes it seriously
+- It gets data that cannot be regenerated
+- It gets a credential worth stealing
 - A second person has to work in it
-- It survives past the date it was going to be deleted
+- It survives past the date set for its deletion
 
 **When one fires, the change is not free and the debt is not diffuse.** Write the
-new decision here, reset the dials, and put what the old kind licensed into the
-roadmap's open items as work — what was skipped, why it was right then, and what
-it costs now. That list is the price of the promotion, and it is cheapest to
-write on the day the trigger fires, while somebody still remembers which
-shortcuts were deliberate.
+new decision here, and reset the dials. Put what the old kind licensed into the
+roadmap's open items as work. List what was skipped, why it was right then, and what
+it costs now. That list is the price of the promotion. It is cheapest to write on
+the day the trigger fires, while somebody still remembers which shortcuts were
+deliberate.

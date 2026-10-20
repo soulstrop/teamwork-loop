@@ -3,7 +3,7 @@
 *One or two sentences: who wants what, and why it matters. If this needs a
 paragraph, the journey is probably two journeys.*
 
-- **Actor:** *who is doing this, and what they are entitled to*
+- **Actor:** *who does this, and what they are entitled to*
 - **Precondition:** *what must already exist. Usually the output of an earlier
   journey — name it*
 - **Outcome:** *what is true afterwards that was not true before*
@@ -22,12 +22,12 @@ system's. Each step is something they would describe doing.*
 *The steps above are transitions, so this journey has a state machine whether or
 not anybody draws it. Name the states here, in the actor's words.*
 
-*They are worth naming because the same names are then used in four places: the
-E2E assertions, the transition trail recorded at runtime, what a person says when
-they report a problem, and any sequence diagram drawn to settle an argument. A
-trail reading `chose a date → saw three options → was refused` needs no
-translation; one reading in module names has to be translated by whoever is least
-able to. See [`../diagnostics.md`](../diagnostics.md).*
+*Name them, because the same names then appear in four places. They are the E2E
+assertions and the transition trail recorded at runtime. They are also what a
+person says to report a problem, and any sequence diagram drawn to settle an
+argument. A trail reading `chose a date → saw three options → was refused` needs
+no translation. One in module names needs translation by whoever is least able to
+do it. See [`../diagnostics.md`](../diagnostics.md).*
 
 *Include the states that are not on the happy path — refused, expired, empty,
 already-done. Those are the ones a report arrives about.*
@@ -62,10 +62,10 @@ assertion above, or is explicitly out of scope with a reason.*
 
 ## Rules this journey inherits
 
-*Cite, do not restate. Links into [`../design-notes.md`](../design-notes.md),
+*Cite, do not restate. Link into [`../design-notes.md`](../design-notes.md),
 [`../adr/`](../adr/README.md) and [`../glossary.md`](../glossary.md) for the
-rules that already apply here — this section is what makes the journey document
-sufficient as an implementation session's starting point.*
+rules that already apply here. With this section, the journey document is enough
+for an implementation session to start from.*
 
 -
 -

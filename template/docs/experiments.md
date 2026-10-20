@@ -6,12 +6,12 @@ arrives unbidden.
 
 **This is a menu, not a backlog. Nothing here is owed.** An experiment costs
 attention, which is the scarcest thing in a small project, and the usual correct
-answer to any entry is *not now*. Declining one is an outcome; so is deleting one
-that has stopped being interesting. Nothing in the gate or the journey loop
+answer to any entry is *not now*. To decline one is an outcome. So is to delete
+one that stopped being interesting. Nothing in the gate or the journey loop
 depends on any of this.
 
-Cost is stated first for that reason. **Rides along** means the work is happening
-anyway and the only cost is looking afterwards.
+Cost is stated first for that reason. **Rides along** means the work happens
+anyway, and the only cost is a look afterwards.
 
 | # | Question it answers | Cost | State |
 |---|---|---|---|
@@ -30,33 +30,34 @@ written afterwards are a description of what happened.
 repository.** The repo is the apparatus, and a cold session that can read its own
 grading rubric is not being tested. Hold them outside — a conversation, a file
 elsewhere — and reproduce them here afterwards, noting where they were kept. This
-applies only to cold-start experiments; an observational one has nothing to
+applies only to cold-start experiments. An observational one has nothing to
 contaminate.
 
-**A non-result is a result, and usually about the instrument.** Discovering that
-a question cannot be measured with what you have constrains every experiment
-after it, which is worth more than the answer you failed to get.
+**A non-result is a result, and usually about the instrument.** Maybe a question
+cannot be measured with what you have. That finding constrains every experiment
+after it, and is worth more than the answer you failed to get.
 
 ---
 
 ## E1 — Can a cold session build a journey from the repository alone?
 
 **Answers:** the central claim of
-[`dev-process.md` §6](dev-process.md#6-why-it-is-shaped-for-a-collaborator-with-no-memory)
-— that enough context lives in the repository for a collaborator starting cold to
-build the next unit without asking anything already settled.
+[`dev-process.md` §6](dev-process.md#6-why-it-is-shaped-for-a-collaborator-with-no-memory).
+The claim is that the repository holds enough context for a cold collaborator.
+It can build the next unit without asking anything already settled.
 
 **Cost:** one session, plus the discipline of not helping.
 
 **Protocol.** A session with no context, no briefing and no handoff is given
 `start J<N>` and nothing else. Predictions are written beforehand, outside the
-repository, covering what should work, where friction is expected, and what would
-count as a failure of the *process* rather than of the session.
+repository. They cover what should work, and where friction is expected. They
+also cover what would count as a failure of the *process* rather than of the
+session.
 
 **Failure is defined as** needing to ask a question whose answer was already
 settled in the repository. A question the documents deliberately deferred to this
-journey is the system working, not a failure — which is why pre-registering those
-in the journey document matters.
+journey shows the system works, and is not a failure. That is why to pre-register
+those in the journey document matters.
 
 **Do not answer anything the repository already answers.** Record the question
 and point at the document, so a leak is measured rather than patched mid-run.
@@ -74,10 +75,10 @@ genuinely new is the case that separates *this document is too long* from *this
 journey did not need it*.
 
 **Protocol:** after the journey, extract the read sequence from the transcript in
-order, and note at what point each document first appears and whether the read
-precedes or follows the work it relates to. A document first read *to update it*
-is a document being maintained rather than consulted, which is a different job
-from the one it probably claims.
+order. Note at what point each document first appears. Note whether the read
+comes before or after the work it relates to. A document first read *to update
+it* is maintained rather than consulted. That is a different job from the one it
+probably claims.
 
 ## E3 — Does the residue escape hatch ever fire?
 
@@ -107,9 +108,9 @@ no reasoning. Mining a log afterwards cannot work: the data is not there, so the
 absence of visible self-correction is evidence of nothing in either direction.
 
 **Options, none tried.** Ask the session to narrate reversals as they happen,
-which changes the behaviour being measured. Or detect them structurally — an edit
-reverted within a few calls, a file written then rewritten, a step marked done
-then reopened — which is weaker but does not perturb the run.
+which changes the behaviour being measured. Or detect them structurally. Look for an edit
+reverted within a few calls, a file written then rewritten, or a step marked
+done then reopened. This is weaker, but does not perturb the run.
 
 ## E5 — A unit of work that is mostly not a screen
 
@@ -119,9 +120,9 @@ that has no interface — a batch process, an export, a migration.
 **Cost:** rides along with the first such journey.
 
 **Why.** Every journey whose done is defined by an accessible-name assertion ends
-in something a person looks at. If the definition needs restating for work that
-does not, it is better to know at the first one than to discover the loop quietly
-stopped applying three journeys later.
+in something a person looks at. The definition may need restating for work that
+does not. It is better to know that at the first one than to find out three
+journeys later that the loop quietly stopped applying.
 
 **Protocol:** no instrumentation. At step 2, note whether the E2E was natural,
 forced, or replaced by something else — and if replaced, by what.

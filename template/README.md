@@ -3,15 +3,14 @@
 *One or two sentences: what this is and what it does. Written for somebody who
 arrived from a link and knows nothing — this is the landing page.*
 
-*This is an **output**. It stands alone and may restate what the rest of the set
-holds elsewhere, because its reader will not follow a link to find out what the
+*This is an **output**. It stands alone, and it may restate what the rest of
+the set holds elsewhere. Its reader will not follow a link to find out what the
 system is for.*
 
 ## What it does
 
 *The domain, in the domain's language. What problem this solves, and the shape of
-the solution — enough that a reader can tell whether it is the kind of thing they
-were looking for.*
+the solution. Write enough that a reader can tell if it is what they need.*
 
 *If the interesting part is an algorithm, a policy or a rule that makes the
 system non-obvious, this is where to describe it. Not how it is implemented —
@@ -46,7 +45,7 @@ fmt      format and autofix
 ## Layout
 
 *A short tree with a line per top-level directory. The detailed version is
-[`docs/architecture.md`](docs/architecture.md); this is orientation.*
+[`docs/architecture.md`](docs/architecture.md). This is orientation.*
 
 ```
 ```
@@ -54,12 +53,12 @@ fmt      format and autofix
 ## Documentation
 
 Everything is under [`docs/`](docs/README.md), which indexes the set and says
-what each document is **for** — the roadmap is what is left to build, the ADRs
-are why things are the way they are, the journeys are what each unit of work must
-do.
+what each document is **for**. The roadmap is what is left to build. The ADRs
+are why things are the way they are. The journeys are what each unit of work
+must do.
 
-Development proceeds one journey at a time rather than one layer at a time. Each
-journey starts with a failing end-to-end test that defines done, and ends by
-folding what it taught back into the plan — the loop is in
-[`CLAUDE.md`](CLAUDE.md) and the reasoning behind the method is
+Development goes one journey at a time rather than one layer at a time. Each
+journey starts with a failing end-to-end test that defines done. It ends when
+what it taught goes back into the plan. The loop is in [`CLAUDE.md`](CLAUDE.md),
+and the reasoning behind the method is in
 [`docs/dev-process.md`](docs/dev-process.md).

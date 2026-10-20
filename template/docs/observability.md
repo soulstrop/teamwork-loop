@@ -1,7 +1,7 @@
 # Observability
 
-*Conditional — earns its place when something runs somewhere nobody is watching
-it. A tool run by hand does not need this; anything deployed does.*
+*Conditional. It earns its place when something runs somewhere nobody watches
+it. A tool run by hand does not need this. Anything deployed does.*
 
 **The job:** what is measured, **why each measurement would change a decision**,
 what the budgets are, and what is deliberately not measured.
@@ -9,22 +9,22 @@ what the budgets are, and what is deliberately not measured.
 **Not the job:** what to do when a measurement goes bad — that is the runbook in
 [`deployment.md`](deployment.md). Nor the component structure, which is
 [`architecture.md`](architecture.md). This document is the argument for each
-signal; the runbook is the procedure that consumes it.
+signal. The runbook is the procedure that consumes it.
 
 ## The seam
 
 *One module owns the instrumentation, and nothing else imports a telemetry
 symbol. Name it here.*
 
-*Keeping the export protocol generic means the backend choice stays a later
-decision and never leaks into application code — which is worth more than it
-sounds, because the backend is the part most likely to change and the application
-is the part most expensive to change.*
+*With a generic export protocol, the backend choice stays a later decision and
+never leaks into application code. That is worth more than it sounds. The
+backend is the part most likely to change, and the application is the part most
+expensive to change.*
 
 **Install the real instrumentation everywhere, including locally and in tests.**
-A no-op in development means instrument creation, attribute types and cardinality
-behave differently there, so a metric can be broken in a way that first appears
-in production. That is the failure mode that makes people stop trusting their own
+With a no-op in development, instrument creation, attribute types and
+cardinality behave differently there. So a metric can break in a way that first
+appears in production. That is the failure mode that makes people stop trusting their own
 dashboards.
 
 ## What is measured
@@ -60,12 +60,12 @@ Two rules travel with that:
 
 **A closed set, shared with whatever renders it.** The same codes are the metric
 labels and the sentences people read. A code added to one and forgotten in the
-other reaches a screen as itself, so the set is worth pinning with a test rather
-than trusting to review.
+other reaches a screen as itself. So pin the set with a test rather than trust
+it to review.
 
 **Codes carry nothing anybody typed.** Unbounded cardinality is a bill as well as
 a broken dashboard, and a telemetry backend has none of the access controls the
-store has. The sentence shown to a person names the specific thing; the metric
+store has. The sentence shown to a person names the specific thing. The metric
 label does not. Assert the separation rather than relying on review.
 
 ## Instrumentation should be structural
@@ -81,7 +81,7 @@ is from looking at it.
 *Each with a reason and what would change it.*
 
 *The recurring case: something per-item where the item count is large. One span
-per batch is a trace somebody can read; one span per element is a trace nobody
+per batch is a trace somebody can read. One span per element is a trace nobody
 can. State which level the instrumentation sits at and why.*
 
 -

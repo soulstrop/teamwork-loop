@@ -48,7 +48,7 @@ names rather than commands.*
 | `fmt` | Format and autofix | *(unset)* |
 | `tasks` | Everything available, with descriptions | *(unset)* |
 
-`tasks` is the list; ask it rather than keeping a copy here.
+`tasks` is the list. Ask it rather than keeping a copy here.
 
 ## 1. You start cold
 
@@ -56,15 +56,19 @@ You have the repository and nothing else.
 
 - **Context that is not written down does not exist.** Route every decision
   (§6) before the session ends.
-- **A settled decision stays settled.** Follow the ADR that covers it; reopen it
-  only when its *"reconsider this if"* condition has been met.
+- **A settled decision stays settled.** Follow the ADR that covers it. Reopen it
+  only when its *"reconsider this if"* condition is met.
 - **Load for the session you are in** — implementing or planning.
   [`docs/README.md`](docs/README.md#two-ways-in) says what each one reads.
 
-Orienting for **implementation**: `docs/roadmap.md` for which journey is next →
-`docs/handoff/` for a unit already in flight → the journey document → **the
-previous journey's end-to-end test**, the shortest true statement of what an area
-settled → the source, in dependency order.
+Orienting for **implementation**, read in this order:
+
+1. `docs/roadmap.md`, for which journey is next
+2. `docs/handoff/`, for a unit already in flight
+3. The journey document
+4. **The previous journey's end-to-end test**, the shortest true statement of
+   what an area settled
+5. The source, in dependency order
 
 ## 2. Build one journey at a time
 
@@ -96,35 +100,35 @@ domain, storage, service and interface in one pass.
 4. Accessibility assertions inside the same E2E
 5. **Commit, then deploy the running system**
 6. Simplification pass, then redeploy
-7. Update the architecture document; write ADRs for anything significant
+7. Update the architecture document. Write ADRs for anything significant
 8. **Fold what the journey taught into the plan that is left** — the `step-8`
    skill. Run it every journey.
 
 The order is deliberate: commit before deploying, simplify after deploying, and
 deploy every journey rather than every release. Step 5 covers the running
-system; a documentation bundle, paper or report is built out of band. Why, with
+system. A documentation bundle, paper or report is built out of band. Why, with
 the evidence: [`docs/dev-process.md`](docs/dev-process.md#4-the-journey-loop).
 
 **A release ends with two units that are not journeys**, once its last journey
-has landed:
+lands:
 
 1. **The clean-up** — the release's clean-up list in
    [`docs/roadmap.md`](docs/roadmap.md), worked as one journey-sized unit.
 2. **The layer pass** — simplification read by layer: the surfaces between
    domain, storage, service and interface. *Reviewing* a layer once the journeys
-   exist is how the seams get simplified; building one stays wrong (§2).
+   exist is how the seams get simplified. Building one stays wrong (§2).
 
-Neither writes a new E2E; every existing E2E stays green, unchanged. Each ends
+Neither writes a new E2E. Every existing E2E stays green, unchanged. Each ends
 the way a journey does — the gate, commit, deploy, then **step 8**. The release
 is done when the layer pass's step 8 is.
 
 ## 5. One named gate, and tasks rather than tools
 
-- **Every repeated command has a name; run the task, not the tool it wraps.**
+- **Every repeated command has a name. Run the task, not the tool it wraps.**
   Tasks carry the flags, environment and connection strings that make a command
   correct.
 - **If a task's flags are wrong, fix the task.**
-- **The gate only gets stronger.** Report a failure as a failure; assertions,
+- **The gate only gets stronger.** Report a failure as a failure. Assertions,
   tests and tolerances stay as they are to reach green.
 - **A gate says nothing about what it does not look at.** Close a gap with a task
   that refuses, not a line in a document.
@@ -150,7 +154,7 @@ is done when the layer pass's step 8 is.
 **History is `git log`.** Committed documents say what is true now. A
 *generated* narrative of the history is fine — see the `history` task.
 
-Capture insight where it happens with a `Lesson:` commit trailer; the record is
+Capture insight where it happens with a `Lesson:` commit trailer. The record is
 the ADR, the design note or the plan it gets routed to. A lesson that appears
 twice in different words is a rule that was never written.
 
@@ -176,7 +180,7 @@ loop:
   [`docs/experiments.md`](docs/experiments.md) and raise it with the user
   *before* deleting the line.
 
-Expect the loop to lengthen before it shortens; the exit is *no signals remain*.
+Expect the loop to lengthen before it shortens. The exit is *no signals remain*.
 
 ## 8. Engineering rules
 
@@ -207,7 +211,7 @@ today:
 - Ask before anything outward-facing — deploying, publishing, anything hard to
   reverse.
 - **Extend the conventions when they run out.** Add the task rather than running
-  the command twice by hand; comment the flag that caught you out.
+  the command twice by hand. Comment the flag that caught you out.
 
 ## 10. This codebase
 
