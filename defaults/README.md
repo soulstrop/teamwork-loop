@@ -1,10 +1,10 @@
 # Defaults
 
 Standing priors, brought to a project rather than decided by it. These are an
-**input to step 0** and are deliberately not copied into
-[`../template/`](../template/): a default copied into every repository becomes a
-second spelling of a decision the ADRs already hold, and it goes stale per
-project while looking authoritative.
+**input to step 0**. They are deliberately not copied into
+[`../template/`](../template/). A default copied into every repository becomes a
+second spelling of a decision the ADRs already hold. It then goes stale per
+project, and still looks authoritative.
 
 ## How they are used
 
@@ -12,15 +12,15 @@ At step 0, each default is either taken or departed from, and the project's ADR
 records which in one line:
 
 > **Decision.** House default unchanged: mise for tasks, toolchain and
-> environment; uv for dependencies. See [`defaults/toolchain.md`].
+> environment, and uv for dependencies. See [`defaults/toolchain.md`].
 
 > **Decision.** Departed from the storage default. The ladder puts this at
-> SQLite; it is Postgres here because two processes write concurrently and the
+> SQLite. It is Postgres here because two processes write concurrently and the
 > non-overlap constraint is the product.
 
 **A default is a prior, not a policy.** Departing from one is ordinary and costs
-a sentence. What is not ordinary is departing silently — the next reader cannot
-tell a considered departure from an accident, and neither can you in four months.
+a sentence. What is not ordinary is to depart silently. The next reader cannot tell a
+considered departure from an accident, and neither can you in four months.
 
 ## What is here
 

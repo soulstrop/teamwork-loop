@@ -20,16 +20,16 @@ one thing and runs tasks with another has broken nothing.
 
 ## Why the dependency manager stays separate
 
-A toolchain manager knows how to install a language; it does not know that two
+A toolchain manager knows how to install a language. It does not know that two
 libraries disagree about a transitive pin. Resolution, locking and the isolated
 environment belong to something ecosystem-native — `uv`, `cargo`, `go mod`, `npm`
 — and the task runner calls *it*.
 
-The requirement underneath is the part that does not vary: **a build resolves
-against a lockfile inside an isolated environment, never against what is
-installed on the machine.** A build that works because of what somebody
-`apt install`ed is reproducible by accident, and it stops being reproducible on
-the day the machine changes rather than the day the code does.
+The requirement underneath does not vary. **A build resolves against a lockfile
+inside an isolated environment, never against what is installed on the
+machine.** A build that works because of what somebody `apt install`ed is
+reproducible by accident. It stops being reproducible on the day the machine
+changes, not the day the code does.
 
 ## Secrets
 
@@ -37,9 +37,9 @@ the day the machine changes rather than the day the code does.
 valueless.
 
 The property being bought is that no script and no source file names a store
-path. Moving from a password manager on a laptop to whatever a real host provides
-— AWS Secrets Manager, Vault — is then a change to one provider block instead of
-a change to every script that reads a secret.
+path. Suppose you move from a password manager on a laptop to what a real host
+provides, such as AWS Secrets Manager or Vault. That is then a change to one
+provider block, not to every script that reads a secret.
 
 Two rules travel with it:
 
@@ -47,20 +47,20 @@ Two rules travel with it:
   mode 0600, and regenerated on every deploy. Anything typed into that file is
   overwritten, which is the correct direction: the store is authoritative.
 - **A setting that selects an identity or a credential gets no default.** A
-  fallback between two credentials is a security decision wearing the clothes of
-  a convenience — an unset variable silently connecting as the privileged role is
-  the exact shape of it.
+  fallback between two credentials is a security decision dressed as a
+  convenience. Its exact shape is an unset variable that silently connects as the
+  privileged role.
 
 ## Reconsider these if
 
 - **The project is a spike or a learning exercise.** Secrets management earns its
   place when there is a secret worth stealing. Before that, `fnox` is ceremony —
-  though note the escalation triggers in the project-kind ADR, since "it acquired
-  a credential" is one of them.
+  though note the escalation triggers in the project-kind ADR, since "it gets
+  a credential worth stealing" is one of them.
 - **The team already runs something else.** A second task runner in one
   organisation costs more than any difference between them.
 - **The ecosystem has a strong native answer** that already fills three roles —
   some do, and adding `mise` on top is a layer that has to be explained.
 - **The deployment target dictates it.** A platform that expects a particular
-  build shape wins the argument; the method needs the roles filled, not filled by
+  build shape wins the argument. The method needs the roles filled, not filled by
   anything in particular.

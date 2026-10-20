@@ -2,20 +2,21 @@
 
 A document set for building software one journey at a time, with a collaborator
 that starts every session cold. Copy [`template/`](template/) into a new
-repository and it is the initial version: enough context for an agent or a new
-human to know where the project is, what is next, and how the work is done here —
-before a line of the project's own code exists.
+repository, and it is the initial version. It gives an agent or a new human
+enough context to know where the project is, what is next, and how work is done
+here. It does this before a line of the project's own code exists.
 
 **On where this comes from.** The method is not one project's invention. It
 evolved across several, and this set of documents is the generalisation of it.
-What *is* one project is the evidence: the failures cited in
+What *is* one project is the evidence. The failures cited in
 [`dev-process.md`](template/docs/dev-process.md) and
-[`design-notes.md`](template/docs/design-notes.md) come mostly from the latest
-and fullest expression of the method, because that is the project that recorded
-them. So a rule stated plainly has usually been paid for more than once; a rule
-stated *with a citation* has been paid for at least once in a way somebody wrote
-down. Neither is validated across projects in a way that would survive a sceptic,
-which is what the next project is for.
+[`design-notes.md`](template/docs/design-notes.md) come mostly from one project.
+It is the latest and fullest expression of the method, and it recorded them.
+
+So the cost of a rule stated plainly was usually paid more than once. The cost
+of a rule stated *with a citation* was paid at least once, and somebody wrote it
+down. Neither is validated across projects in a way that would survive a
+sceptic. That is what the next project is for.
 
 ## Three layers
 
@@ -26,13 +27,13 @@ which is what the next project is for.
 | The project | What the set grows into as journeys land | — |
 
 **Defaults are not copied**, and that is deliberate. A default copied into every
-repository becomes a second spelling of a decision the ADRs already hold, and it
-goes stale per project while continuing to look authoritative. The project's ADR
+repository becomes a second spelling of a decision the ADRs already hold. It
+then goes stale per project, and still looks authoritative. The project's ADR
 cites it in one line instead: *house default unchanged*, or *departed, because —*.
 
 ## The two rules the set obeys
 
-**Information is not repeated; documents cross-reference instead.** One fact has
+**Information is not repeated. Documents cross-reference instead.** One fact has
 one home. A second spelling is the copy that goes stale, and nothing tells you
 which one is wrong.
 
@@ -40,8 +41,8 @@ which one is wrong.
 [`demo.md`](template/docs/demo.md), [`data.md`](template/docs/data.md),
 [`ui-brief.md`](template/docs/ui-brief.md) and
 [`stakeholder-questions.md`](template/docs/stakeholder-questions.md) are written
-for an audience that will not follow a link — a reader on GitHub, a room being
-demonstrated to, whoever looks after the database, a designer, a stakeholder.
+for an audience that will not follow a link. That audience is a reader on GitHub,
+a room at a demo, whoever looks after the database, a designer, or a stakeholder.
 They stand alone and may restate. Everything else links.
 
 **A third kind is generated**, and it is exempt from both rules because it cannot
@@ -64,24 +65,24 @@ window with material that will not be used.
 | Produces | A rewritten plan, ADRs, journey documents | A journey, through the eight-step loop |
 
 **Pointers rather than content is what makes this work.** An implementation
-session starts from one journey document and must be able to reach anything else
-it turns out to need — which is why journey documents *cite* rules rather than
-restating them, and why the roadmap names a journey rather than describing it.
+session starts from one journey document. From there it must be able to reach
+anything else it turns out to need. That is why journey documents *cite* rules
+rather than restating them, and why the roadmap names a journey rather than
+describing it.
 The measure of the set is not how much it holds. It is how little must be loaded
 before work can start, and how reliably the rest can be found from there.
 
 ## Step 0, and what it produces
 
-Project initialisation is **not a journey** — there is no actor and nothing an
-end-to-end test could assert, and numbering it J1 would offset every project's
+Project initialisation is **not a journey**. There is no actor, and nothing an
+end-to-end test could assert. To number it J1 would offset every project's
 journeys by an artifact of the method.
 
 It consumes the defaults and produces records:
 
 1. **[ADR 0001](template/docs/adr/0001-what-kind-of-project-this-is.md)** — what
-   kind of project this is. First, because it sets the bar every later rule is
-   calibrated against, and because its escalation triggers are what stop a spike
-   quietly becoming a product.
+   kind of project this is. First, because it sets the bar for every later rule.
+   Its escalation triggers also stop a spike from quietly becoming a product.
 2. **[ADR 0002](template/docs/adr/0002-tooling-roles.md)** — the four tool roles
    and what the gate covers.
 3. **[`README.md`](template/README.md)** — what the system is and who uses it.
@@ -101,11 +102,11 @@ git init && git add -A && git commit -m "Document set at its initial version"
 ```
 
 **Or run [`tool/`](tool/README.md)**, which is the same copy with the answers
-already rendered into it: the kind and its ADR, the four roles and theirs, the
-task names spelled for the runner that was chosen, and the conditional documents
-this project has not earned deleted along with every link to them. It asks the
-questions above and writes records 1, 2, 3 and 6; journeys and the roadmap are
-still yours, for the reason step 0 gives. `template/` stays directly copyable, so
+already rendered into it. It fills in the kind and its ADR, the four roles and
+theirs, and the task names spelled for the chosen runner. It deletes the
+conditional documents this project has not earned, with every link to them. It
+asks the questions above and writes records 1, 2, 3 and 6. Journeys and the
+roadmap are still yours, for the reason step 0 gives. `template/` stays directly copyable, so
 the two paths lead to the same place.
 
 ```bash
@@ -113,13 +114,13 @@ cd framework/tool && uv run teamwork-init
 ```
 
 Everything else grows as the project produces something to put in it. A document
-still at its seed content after three journeys is telling you it has not earned
-its place — delete it, or find out why nothing has been routed to it.
+still at its seed content after three journeys has not earned its place. Delete
+it, or find out why nothing was routed to it.
 
 ## The four tool roles
 
 The method needs four jobs done and does not care what does them. Name the tools
-once, in [`CLAUDE.md`](template/CLAUDE.md); record why in ADR 0002.
+once, in [`CLAUDE.md`](template/CLAUDE.md). Record why in ADR 0002.
 
 | Role | Has to provide |
 |---|---|
@@ -162,7 +163,7 @@ conditions are escalation triggers in ADR 0001.
 | [`deployment.md`](template/docs/deployment.md) | There is somewhere to deploy |
 | [`data.md`](template/docs/data.md) | Somebody else looks after the store |
 | [`security.md`](template/docs/security.md) | There is a credential worth stealing, personal data, money, or untrusted input |
-| [`observability.md`](template/docs/observability.md) | Something runs where nobody is watching it |
+| [`observability.md`](template/docs/observability.md) | Something runs where nobody watches it |
 | [`auditability.md`](template/docs/auditability.md) | Somebody will ask *who did this* |
 | [`diagnostics.md`](template/docs/diagnostics.md) | Somebody who is not a developer will report a problem |
 | [`backups.md`](template/docs/backups.md) | There is data that cannot be regenerated |

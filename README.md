@@ -3,14 +3,14 @@
 A document set for building software one journey at a time, with a collaborator
 — an agent, or a new human — that starts every session cold.
 
-Copy it into a new repository and, before a line of the project's own code
-exists, it already tells whoever opens it where the project is, what is next, and
-how the work is done here. As the project grows, the documents grow with it: each
-user journey lands through the same eight-step loop, decisions land as ADRs, and
-loose findings are routed to a home rather than lost.
+Copy it into a new repository. It works before a line of the project's own
+code exists. It tells whoever opens it where the project is, what is next, and how the work
+is done here. As the project grows, the documents grow with it. Each user
+journey lands through the same eight-step loop, and decisions land as ADRs.
+Loose findings go to a home, so none are lost.
 
-**Who it is for.** Anyone building software with an AI collaborator who has
-found that context outside the repository does not exist — and that the same
+**Who it is for.** Anyone who builds software with an AI collaborator. For
+that collaborator, context outside the repository does not exist. The same
 mistakes come back every session unless something written down prevents them.
 
 ## What is in here
@@ -31,15 +31,15 @@ cd /path/to/new-project
 git init && git add -A && git commit -m "Document set at its initial version"
 ```
 
-Or with the wizard, which asks what kind of project this is and what tools fill
-each role, writes the first two ADRs, `README.md` and `CLAUDE.md`, and deletes the
-documents the project has not earned:
+Or with the wizard. It asks what kind of project this is and which tools fill
+each role. Then it writes the first two ADRs, `README.md` and `CLAUDE.md`, and
+deletes the documents the project has not earned:
 
 ```bash
 cd teamwork-loop/tool && uv run teamwork-init
 ```
 
-Either way, the next step is drafting the first release's journeys.
+Either way, the next step is to draft the first release's journeys.
 
 ## Read next
 

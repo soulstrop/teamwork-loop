@@ -9,11 +9,11 @@ what is left to build is [`ROADMAP.md`](ROADMAP.md).
 | Path | What it is | Licence |
 |---|---|---|
 | `template/` | Copied wholesale into each new project. Its `CLAUDE.md` is that project's, not this repository's | CC0 |
-| `defaults/` | Standing priors, read at step 0 and cited by a project's ADRs; never copied | CC BY-SA |
+| `defaults/` | Standing priors, read at step 0 and cited by a project's ADRs. Never copied | CC BY-SA |
 | `tool/` | `teamwork-init`, the wizard that renders `template/` | AGPL |
 | `design/` | Inputs to a future release — ideas, not specifications | CC BY-SA |
 
-The licence by path is in [`LICENSE.md`](LICENSE.md); contributions come under
+The licence by path is in [`LICENSE.md`](LICENSE.md). Contributions come under
 [`CLA.md`](CLA.md).
 
 ## Rules
@@ -28,7 +28,7 @@ The licence by path is in [`LICENSE.md`](LICENSE.md); contributions come under
   is parsed by the tool, so keep its shape.
 - **After any change, run `check` in `tool/`** — lint, the tests, and `verify`,
   which also resolves every link and heading anchor in the checkout. After a
-  rename, `check` lists the links to fix. Run `ship` before tagging a release;
+  rename, `check` lists the links to fix. Run `ship` before you tag a release.
   CI runs it on every push. The pre-commit hook runs `check` once a clone sets
   `git config core.hooksPath .githooks`.
 - **Write agent-facing files for any agent.** `template/CLAUDE.md` and the

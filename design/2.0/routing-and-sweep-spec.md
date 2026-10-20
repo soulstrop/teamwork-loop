@@ -5,9 +5,9 @@
 > commands and schema do not match the real `bd` (1.3.1). What 2.0 takes from it
 > is recorded in [`ROADMAP.md`](../../ROADMAP.md#release-20--bring-your-own-issue-tracker-beads-by-default).
 
-This document formalizes the lifecycle, taxonomy, routing rules, **granularity matrix**, **dependency graphs**, **trigger evaluation engine**, and sweep procedure for all TODOs, findings, raw ideas, and work items within the framework.
+This document formalizes the lifecycle, taxonomy, routing rules, **granularity matrix**, **dependency graphs**, **trigger evaluation engine**, and sweep procedure. These apply to all TODOs, findings, raw ideas, and work items within the framework.
 
-It integrates a **Git-backed local issue store** (the `beads` / `.beads/` model) to maintain issue state without breaking the **cold-start constraint** of LLM coding assistants or creating external service dependencies.
+It integrates a **Git-backed local issue store** (the `beads` / `.beads/` model) to maintain issue state. This does not break the **cold-start constraint** of LLM coding assistants, and adds no external service dependencies.
 
 ---
 
@@ -17,7 +17,7 @@ It integrates a **Git-backed local issue store** (the `beads` / `.beads/` model)
 2. **Single Definitive Home:** Every item lives in exactly one place appropriate to its scale and context.
 3. **Git-Backed Machine Readability:** Issue state is stored in Git (`.beads/issues.jsonl`). An agent or human reads and writes issues using local CLI tasks (`bd`).
 4. **Separation of Spec and State:** Rich human/LLM specifications (Journeys, ADRs) live in Markdown source documents. Issue Tracker entries store references and manage execution state.
-5. **Explicit Dependencies & Triggers:** No item floats in isolation. If work relies on an ADR, journey, or prior issue, it MUST declare a dependency. If an item is deferred, it MUST specify an explicit, checkable trigger.
+5. **Explicit Dependencies & Triggers:** No item floats in isolation. If work relies on an ADR, journey, or earlier issue, it MUST declare a dependency. If an item is deferred, it MUST specify an explicit, checkable trigger.
 6. **The Deletion is the Receipt:** Routing an item means removing it from its intake source. An un-cleared intake entry is an un-routed item.
 
 ---
@@ -46,7 +46,7 @@ Dependencies prevent work from starting out of order. An issue can depend on ano
 
 #### Dependency Resolution States:
 * **`blocked`**: At least one item in `depends_on` is still unresolved.
-* **`ready`**: All items in `depends_on` are resolved AND any associated trigger has fired.
+* **`ready`**: All items in `depends_on` are resolved AND any associated trigger fired.
 
 ```mermaid
 graph LR
@@ -97,9 +97,9 @@ Every item discovered or proposed is classified by **Scale** and **Context**:
 
 | Type | Scale | Description | Primary Home / Target |
 | :--- | :--- | :--- | :--- |
-| **`micro-task`** | Session / Journey | Discrete sub-task required to make the current journey's E2E test pass | Issue Tracker (`.beads/issues.jsonl`, `parent: bd-J#`) $\to$ Closed when green |
+| **`micro-task`** | Session / Journey | Discrete sub-task needed to make the current journey's E2E test pass | Issue Tracker (`.beads/issues.jsonl`, `parent: bd-J#`) $\to$ Closed when green |
 | **`sketch`** | Release / Macro | High-level idea for a future journey or capability | Beads issue (`type: sketch`) $\to$ Promoted to `docs/journeys/J#.md` at release boundary |
-| **`deferred`** | Micro to Macro | Technical debt or skipped optimization found during journey execution | Beads issue (`type: deferred`, requires `trigger` and optional `depends_on`) |
+| **`deferred`** | Micro to Macro | Technical debt or skipped optimization found during journey execution | Beads issue (`type: deferred`, needs `trigger` and optional `depends_on`) |
 | **`adr-candidate`** | Architectural | High-impact, expensive-to-reverse structural move | Draft ADR in `docs/adr/` |
 | **`design-note`** | Framework / Code | Generalizable engineering rule, refusal guard, or safety pattern | `docs/design-notes.md` |
 | **`process-experiment`** | Meta-Process | Workflow friction, missing categorization, or procedure flaw | `docs/experiments.md` or `CLAUDE.md` |
@@ -203,7 +203,7 @@ The `sweep` task is an explicit procedure executed by an LLM agent or human deve
 | Task | Action | Description / Output |
 | :--- | :--- | :--- |
 | **`task sweep`** | Run sweep & trigger check | Triages intake, evaluates triggers, updates `waiting` $\to$ `ready` |
-| **`bd list --ready`** | View actionable work | Shows all items where `depends_on` is clear and triggers have fired |
+| **`bd list --ready`** | View actionable work | Shows all items where `depends_on` is clear and triggers fired |
 | **`bd list --blocked`** | View blocked work | Shows items waiting on unresolved dependencies or un-fired triggers |
 | **`bd list --triggers`** | View active triggers | Shows all items in `waiting` state with their trigger conditions |
 | **`bd tree`** | Dependency DAG | Renders an ASCII dependency tree showing what blocks what |
