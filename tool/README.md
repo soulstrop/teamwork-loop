@@ -1,9 +1,9 @@
 # teamwork-init
 
 Step 0 as a wizard. It asks what the project is called, what kind of project it
-is, and what fills the roles the method needs filled — then copies
+is, and what fills the roles the method needs filled. Then it copies
 [`../template/`](../template/) into a new directory with those answers rendered
-into it, deletes the conditional documents this project has not earned, and
+into it. It deletes the conditional documents this project has not earned, and
 commits the result.
 
 It is a front end over one function. Everything it does is available without a
@@ -27,16 +27,16 @@ then from the installed package. `TEAMWORK_FRAMEWORK` overrides both, and
 | Question | Writes |
 |---|---|
 | Name, description, destination | The `README.md` title and opening, and the directory everything lands in |
-| Kind — spike · learning · on spec · production | ADR 0001 to `decided`, with the option chosen; the **Kind** line in `CLAUDE.md` |
+| Kind — spike · learning · on spec · production | ADR 0001 to `decided`, with the option chosen. The **Kind** line in `CLAUDE.md` |
 | The bar, in one sentence | `CLAUDE.md` and ADR 0001. Left blank, the placeholder stays |
-| The four tool roles, language, secrets | ADR 0002 to `decided`; the role table and the four task invocations in `CLAUDE.md` |
+| The four tool roles, language, secrets | ADR 0002 to `decided`. The role table and the four task invocations in `CLAUDE.md` |
 | Storage rung | A new ADR, if answered. *Not decided yet* writes nothing |
 | Design system | A new ADR, if the project has an interface and a choice was made |
 | Conditional documents | Deletes the rest, and every reference to them |
 
-**Blank means blank.** Anything only a person can write — the bar, the reasoning
-behind a departure, what the system does — keeps the template's placeholder if it
-is left empty. An unwritten sentence should look unwritten.
+**Blank means blank.** Some things only a person can write: the bar, the reasoning
+behind a departure, what the system does. Left empty, each keeps the placeholder
+of the template. An unwritten sentence should look unwritten.
 
 ## Three rules it is built on
 
@@ -50,19 +50,19 @@ tool holds a copy of those strings in
 what the method warns about, so:
 
 **`verify` is the mechanical half.** It asserts every anchor occurs *exactly
-once* in the template file it names, that every renderer exists, and that the
-tables read out of the document set still parse. A template edit that strands an
-anchor fails `check` rather than producing a project with a stale placeholder in
-it. This is the same argument as the link checker in `ship`: a cross-reference
-nothing verifies is one that is already wrong somewhere.
+once* in the template file it names, and that every renderer exists. It asserts
+that the tables read out of the document set still parse. A template edit that
+strands an anchor fails `check`, rather than producing a project with a stale
+placeholder in it. This is the same argument as the link checker in `ship`. A
+cross-reference that nothing verifies is already wrong somewhere.
 
-**Nothing the framework states is restated here.** The dial table, the conditions
+**Nothing the framework states is restated here.** The tool parses four things
+out of the documents when it needs them. These are the dial table, the conditions
 under which a conditional document earns its place, the storage ladder and the
-house priors are all parsed out of `template/docs/dev-process.md`,
-`template/docs/README.md`, `defaults/storage.md` and `defaults/toolchain.md` at
-the moment they are needed — so the wizard's own prompts cannot disagree with the
-documents they are about. What the tool owns is the *shape* of an answer and its
-judgement about what to pre-select, which is nobody else's.
+house priors. They come from `template/docs/dev-process.md`,
+`template/docs/README.md`, `defaults/storage.md` and `defaults/toolchain.md`. So
+the prompts of the wizard cannot disagree with the documents they are about. What
+the tool owns is the *shape* of an answer and its judgement about what to pre-select, which is nobody else's.
 
 The one deliberate exception is `HOUSE_PRIOR` in
 [`model.py`](src/teamwork_init/model.py): `defaults/toolchain.md` states the
@@ -73,8 +73,8 @@ it came from, so changing the default fails the check rather than drifting.
 ## Deleting a conditional document
 
 Deleting the file is the easy half. The set cross-references, so `docs/README.md`
-still lists it in two tables and up to four surviving documents still link to it
-— and a dangling link is what the link checker in `ship` exists to catch.
+still lists it in two tables. Up to four surviving documents still link to it.
+A dangling link is what the link checker in `ship` exists to catch.
 
 **A link to a deleted document is unlinked, not removed.** The sentences pointing
 at these files are boundary statements — *not the job: `backups.md`, which is …*
@@ -82,29 +82,35 @@ at these files are boundary statements — *not the job: `backups.md`, which is 
 sentence would delete the only thing telling a reader where that material goes if
 the condition later fires. Every unlink is counted in the report.
 
-Two blocks in `docs/README.md` are dropped whole rather than row by row: the
-five-way comparison when fewer than two of its five survive, and the retention
-paragraph when `diagnostics.md` goes, since that paragraph exists to point at it.
+Two blocks in `docs/README.md` are dropped whole rather than row by row. The
+five-way comparison goes when fewer than two of its five survive. The retention
+paragraph goes with `diagnostics.md`, since that paragraph exists to point at it.
 
 ## What it pre-selects, and why that is a guess
 
-Every condition in `docs/README.md` is about a fact the wizard has not asked for
-— whether somebody else looks after the store, whether the work has to be shown
-to a room. So the pre-selection is inferred from the answers it *does* have:
-production selects deployment, observability and diagnostics; on spec selects the
-demo; a storage rung of SQLite or above selects backups; a secrets tool selects
-security. All of them toggle.
+Every condition in `docs/README.md` is about a fact the wizard did not ask for.
+Examples are whether somebody else looks after the store, or whether the work has
+to be shown to a room. So the pre-selection is inferred from the answers it
+*does* have:
+
+- production selects deployment, observability and diagnostics
+- on spec selects the demo
+- a storage rung of SQLite or above selects backups
+- a secrets tool selects security
+
+All of them toggle.
 
 The bias is deliberate. A document deleted at step 0 costs one `git show` to
-restore. A document seeded and never noticed is one the method says is telling
-you something three journeys later, when nobody is listening.
+restore. A document seeded and never noticed is one the method says tells you
+something three journeys later, when nobody listens.
 
 ## What it does not do
 
 **Journeys and the roadmap.** Step 0 produces six things and this covers four of
-them. Drafting the first release's journeys is what surfaces the ordering, the
-shared rules and the questions that belong to somebody else — that is an argument
-against typing them into a form, so the wizard names them as what is left instead.
+them. A draft of the journeys of the first release surfaces the ordering, the
+shared rules and the questions that belong to somebody else. That is an argument
+against typing them into a form. So the wizard names them as what is left
+instead.
 
 ## Tasks
 
