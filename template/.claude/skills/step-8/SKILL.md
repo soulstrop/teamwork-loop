@@ -27,18 +27,18 @@ them one at a time produces duplicates.
 
 **What does this make false elsewhere?** Contradictions with unbuilt work are the
 highest-value output. A rule built in this journey may silently conflict with a
-decision already recorded for a later one; that is invisible from inside the
-finished journey and appears only when looking forward. Read the remaining
+decision already recorded for a later one. From inside the finished journey, the
+conflict is invisible. It appears only when you look forward. Read the remaining
 journey documents and the open items with this journey's result in hand.
 
 **What did this journey change that it did not add?** Split the diff. What it
-added is the work. What it **changed** in code earlier journeys wrote is a lesson
-arriving late — that code was wrong or insufficient and nothing knew until this
-journey asked it a question it had to refuse. These are the highest-yield design
-notes available, because they are proven rather than anticipated.
+added is the work, but what it **changed** in code from earlier journeys is a late
+lesson. That code was wrong or incomplete. Nothing knew until this journey asked it a
+question it had to refuse. These are the highest-yield design notes available,
+because they are proven rather than predicted.
 
 **What did this journey decide not to do?** The simplification pass produced
-fixes applied and findings skipped; only the first landed in a commit. Every
+fixes applied and findings skipped. Only the first landed in a commit. Every
 skipped finding goes to the roadmap's open items with what was skipped, why, and
 **the event that would change the answer**.
 
@@ -58,13 +58,13 @@ cannot tell which parts changed.**
 
 A correction written as "this used to say X" is history, and history is
 `git log`. Rewrite the affected sections of the roadmap, the remaining journey
-documents and the architecture document so they say what is now known rather than
+documents and the architecture document. Make them say what is now known, not
 what was assumed.
 
 This is the discipline that keeps the plan a plan. Appending is easier than
-revising, and a roadmap that accumulates a findings section per journey becomes a
-document somebody reads a thousand lines of completed work in, looking for the
-next step.
+revising. But a roadmap that adds a findings section per journey grows into a
+thousand lines of completed work. Somebody then reads all of it to find the next
+step.
 
 ## 4. Close out
 

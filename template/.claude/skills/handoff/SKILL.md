@@ -7,7 +7,7 @@ description: Handoff for the journey in flight — rewrite it as current state a
 
 The handoff is the current unit of work's **micro-state** — what is done, what
 remains, in order — so a session starting from zero can resume it. Its job and
-its lifecycle are in `docs/handoff/README.md`; the shape is
+its lifecycle are in `docs/handoff/README.md`. The shape is
 `docs/handoff/TEMPLATE.md`.
 
 ## Writing or updating one
@@ -19,8 +19,8 @@ its lifecycle are in `docs/handoff/README.md`; the shape is
    reads as a diary has become a record of what used to be true, which no
    committed document here is.
 3. **Fill the definition-of-done table from the actual test run**, not from
-   memory. It is the first thing a resuming session reads to find out how far
-   along the work is, and a table that is optimistic is worse than none.
+   memory. A resuming session reads it first to find out how far along the work
+   is. An optimistic table is worse than none.
 4. **Order what remains, next action first.** "What is left" without an order is
    a list somebody has to re-derive priorities from.
 5. **End with one sentence under *Next*** — the single next action, so a session
@@ -39,8 +39,8 @@ Run the loop in `CLAUDE.md` §7 until no signals remain. What it adds here:
 
 ## At step 8
 
-The handoff is deleted **because it has reached nothing**, not in order to
-declare the journey over. If deleting it would lose something, it has not reached
-nothing — run the loop again on what is left.
+Delete the handoff **when it holds nothing**. Its deletion does not declare the
+journey over. If deleting it would lose something, it still holds something —
+run the loop again on what is left.
 
 Then delete the file and commit the deletion with the rest of step 8.
