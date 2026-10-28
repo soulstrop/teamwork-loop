@@ -133,6 +133,27 @@ One tool often fills several. Nothing assumes the mapping is one-to-one, and
 nothing assumes a language. **Every document writes task names rather than
 commands** — "the `ship` task" — so the runner can change without a rewrite.
 
+## Versions
+
+The process has a version. Its home is the `**Process:**` line in
+[`template/CLAUDE.md`](template/CLAUDE.md). Every project carries that line,
+whether `teamwork-init` made the project or a manual copy did. Each release is
+tagged `v` plus that version.
+
+The version uses semantic versioning, *major.minor.patch*:
+
+| Part | Goes up when |
+|---|---|
+| **Major** | A project must change to follow the release. The release comes with a migration guide |
+| **Minor** | The release adds something, and a project can adopt it or not |
+| **Patch** | The release fixes an error and adds nothing |
+
+The line between major and minor is a judgement. The test: does a project that
+ignores the release still follow the method as written?
+
+`teamwork-init` has a version of its own, in its package metadata. It changes
+when the tool changes, and it does not follow the process version.
+
 ## What each file arrives carrying
 
 **Seeded** — real content on day one, because it is universal.

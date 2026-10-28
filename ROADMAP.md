@@ -2,8 +2,8 @@
 
 ## Where we are
 
-`main` is the roadmap-and-handoff method. Two items stand between `main` and
-**1.0**: record the process version in generated projects, and tag it.
+`main` is the roadmap-and-handoff method. One item stands between `main` and
+**1.0**: tag it.
 Release **2.0** turns the issue tracker into a fifth tool role — bring your own, with
 beads as the default — and is not started.
 
@@ -19,8 +19,8 @@ items, and a per-journey handoff holds the burn-down. No tracker is needed.
 | # | Item | State |
 |---|---|---|
 | 1.1 | **Move `routing-and-sweep-spec.md` out of the template** to `design/2.0/`, and drop its references in `template/docs/README.md`, `template/docs/dev-process.md` and `USING-THIS-FRAMEWORK.md` | done |
-| 1.2 | **Record the process version in generated projects** — a `Process: 1.0` line in the template's `CLAUDE.md`, written by `teamwork-init` and covered by `verify` | next |
-| 1.3 | **Tag `v1.0`** once the tool's tests and `verify` are green | |
+| 1.2 | **Record the process version in generated projects** — a `**Process:** 1.0.0` line in the template's `CLAUDE.md`, carried by both a manual copy and `teamwork-init`, and checked by `verify`. Versioning is in [`USING-THIS-FRAMEWORK.md`](USING-THIS-FRAMEWORK.md#versions) | done |
+| 1.3 | **Tag `v1.0.0`** on `main`, after `ste` merges, once `ship` is green | next |
 | 1.4 | **End each release with a clean-up and a layer pass** — a clean-up list in the roadmap for residue too small for a journey, worked as one unit after the last journey. Then simplification by layer. Step 8 closes each | done |
 
 1.4 came in after 1.3 was numbered, from a process finding. Numbers do not move,
