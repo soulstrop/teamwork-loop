@@ -74,6 +74,7 @@ class Catalogue:
     conditional_docs: tuple[ConditionalDoc, ...]
     house_priors: dict[str, str]
     ladder: dict[int, LadderRung]
+    process_version: str
 
     @property
     def template(self) -> Path:
@@ -98,6 +99,7 @@ def load(root: Path | None = None) -> Catalogue:
         conditional_docs=parse_conditional_table(framework / "template" / "docs" / "README.md"),
         house_priors=parse_house_priors(framework / "defaults" / "toolchain.md"),
         ladder=parse_storage_ladder(framework / "defaults" / "storage.md"),
+        process_version=parse_process_version(framework / "template" / "CLAUDE.md"),
     )
 
 
@@ -187,3 +189,20 @@ def parse_house_priors(path: Path) -> dict[str, str]:
     if not priors:
         raise CatalogueError(f"Role table in {path.name} parsed to nothing")
     return priors
+
+
+def parse_process_version(path: Path) -> str:
+    """The template's `**Process:**` line: the release a generated project follows."""
+    if not path.exists():
+        raise CatalogueError(f"{path} is missing")
+    text = path.read_text(encoding="utf-8")
+    versions = re.findall(r"^\*\*Process:\*\* (\S+)", text, flags=re.MULTILINE)
+    if len(versions) != 1:
+        raise CatalogueError(
+            f"{path.name} has {len(versions)} **Process:** lines; it needs exactly one"
+        )
+    if not re.fullmatch(r"\d+\.\d+\.\d+", versions[0]):
+        raise CatalogueError(
+            f"{path.name}: process version {versions[0]!r} is not major.minor.patch"
+        )
+    return versions[0]

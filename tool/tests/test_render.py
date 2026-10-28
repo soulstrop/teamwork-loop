@@ -64,6 +64,7 @@ def test_a_rendered_project_carries_the_answers(production, catalogue):
     assert "*(unset)*" not in claude
     assert "| `mise run ship` |" in claude
     assert "It owes whoever is on shift" in claude
+    assert f"**Process:** {catalogue.process_version} — " in claude
 
     readme = (project / "README.md").read_text()
     assert readme.startswith("# Rota Planner\n")
@@ -247,3 +248,14 @@ def test_prose_is_filled_without_breaking_a_link():
     assert plain("**language-specific** — `uv` for Python") == "language-specific — uv for Python"
     assert plain("Somebody will ask *who did this*") == "Somebody will ask who did this"
     assert plain("[`data.md`](data.md) is the map") == "data.md is the map"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["No version here.\n", "**Process:** 1.0\n", "**Process:** 1.0.0\n**Process:** 1.0.1\n"],
+)
+def test_a_missing_or_malformed_process_version_is_refused(tmp_path, text):
+    claude = tmp_path / "CLAUDE.md"
+    claude.write_text(text)
+    with pytest.raises(catalogue_module.CatalogueError):
+        catalogue_module.parse_process_version(claude)

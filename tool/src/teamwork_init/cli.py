@@ -96,6 +96,7 @@ def verify(catalogue) -> int:
         return 1
 
     print(
+        f"Process {catalogue.process_version}: "
         f"{len(anchors.manifest())} anchors resolve, "
         f"{len(catalogue.dials)} dials, {len(catalogue.ladder)} rungs, "
         f"{len(catalogue.conditional_docs)} conditional documents, "
