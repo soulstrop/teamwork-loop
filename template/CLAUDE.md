@@ -5,6 +5,9 @@ reasoning is [`docs/dev-process.md`](docs/dev-process.md), the decisions are
 [`docs/adr/`](docs/adr/README.md), what is left to build is
 [`docs/roadmap.md`](docs/roadmap.md).
 
+**Process:** 1.0.0 — the teamwork-loop release this document set follows. When
+the project adopts a later release, change this line in the same commit.
+
 ## This project
 
 *Filled in at step 0. It modulates every rule below, which is why it is above
