@@ -1,0 +1,20 @@
+# Starts the CLA check (cla.yml). It runs on every pull request with no
+# permissions and does nothing itself. When it completes, cla.yml runs from
+# main with the rights to set the `cla` status. A pull request can change this
+# file but not the cla.yml that runs, so it cannot change the result: if it
+# breaks this trigger, the `cla` status never appears and the pull request
+# stays blocked.
+name: CLA trigger
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hand over to the CLA check
+        run: echo "cla.yml checks this pull request when this run completes."

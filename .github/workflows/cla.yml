@@ -1,20 +1,22 @@
 # Checks that every contributor to a pull request has signed the contributor
-# licence agreement (CLA.md), and records new signatures. Signatures are kept in
-# signatures/cla.json on the cla-signatures branch, off main, so the workflow
-# never pushes to main. The result is the `cla` commit status on the pull
-# request's head commit.
+# licence agreement (CLA.md), and records new signatures. cla-trigger.yml starts
+# it for each pull request. Signatures are kept in signatures/cla.json on the
+# cla-signatures branch, off main, so the workflow never pushes to main. The
+# result is the `cla` commit status on the pull request's head commit.
 #
 # The maintainer and bots are exempt. A contributor signs by commenting the
 # sentence in CLA.md "How to sign" on the pull request. A comment of `recheck`
 # runs the check again.
 name: CLA
 
-# pull_request_target and issue_comment run with a write token, also for pull
-# requests from forks. That is safe here because the job checks out no code and
-# runs only the script below, which reads pull request data through the API.
+# workflow_run and issue_comment run this file from main with a write token,
+# also for pull requests from forks. That is safe here because the job checks
+# out no code and runs only the script below, which reads pull request data
+# through the API. (GitHub blocks pull_request_target on public repositories.)
 on:
-  pull_request_target:  # zizmor: ignore[dangerous-triggers]
-    types: [opened, reopened, synchronize]
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
+    workflows: [CLA trigger]
+    types: [completed]
   issue_comment:  # zizmor: ignore[dangerous-triggers]
     types: [created]
 
@@ -28,7 +30,7 @@ concurrency:
 jobs:
   cla:
     if: >-
-      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
       (github.event.issue.pull_request &&
         (startsWith(github.event.comment.body, 'recheck') ||
          startsWith(github.event.comment.body, 'I have read the CLA Document and I hereby sign the CLA')))
@@ -50,9 +52,20 @@ jobs:
             const { owner, repo } = context.repo;
             const claUrl = `https://github.com/${owner}/${repo}/blob/main/CLA.md`;
 
-            const prNumber = context.eventName === 'pull_request_target'
-              ? context.payload.pull_request.number
-              : context.payload.issue.number;
+            let prNumber = context.payload.issue?.number;
+            if (context.eventName === 'workflow_run') {
+              // A workflow_run payload lists no pull request for a fork, so
+              // find the open pull request whose head is the commit that ran.
+              const headSha = context.payload.workflow_run.head_sha;
+              const open = await github.paginate(github.rest.pulls.list,
+                { owner, repo, state: 'open', per_page: 100 });
+              const match = open.find((p) => p.head.sha === headSha);
+              if (!match) {
+                core.info(`No open pull request has head ${headSha}; nothing to check.`);
+                return;
+              }
+              prNumber = match.number;
+            }
             const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: prNumber });
             if (pr.state !== 'open') {
               core.info(`Pull request #${prNumber} is ${pr.state}; nothing to check.`);
