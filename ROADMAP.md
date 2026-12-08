@@ -83,12 +83,6 @@ Each carries the event that would settle it.
 
 ## Open items, not blocking
 
-- **The CLA check does not yet block merges to `main`** — *found 2026-10-17,
-  after the CLA landed.* The check runs and sets the `cla` commit status, but
-  `main` has no branch protection, so nothing requires it. Requiring a pull
-  request would also end direct pushes to `main`. **What would change the
-  answer:** the maintainer turning on branch protection with `cla` as a
-  required status check.
 - **The CLA signing path has not run live** — *found 2026-12-07.* A live pull
   request has run the check for the exempt maintainer only. A mock of the
   GitHub API covers asking a contributor to sign, recording the signature on
