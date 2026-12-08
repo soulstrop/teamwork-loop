@@ -84,9 +84,16 @@ Each carries the event that would settle it.
 ## Open items, not blocking
 
 - **The CLA check does not yet block merges to `main`** — *found 2026-10-17,
-  after the CLA landed.* GitHub lets a workflow block merges only after it runs
-  once. **What would change the answer:** the first pull request from another
-  account.
+  after the CLA landed.* The check runs and sets the `cla` commit status, but
+  `main` has no branch protection, so nothing requires it. Requiring a pull
+  request would also end direct pushes to `main`. **What would change the
+  answer:** the maintainer turning on branch protection with `cla` as a
+  required status check.
+- **The CLA signing path has not run live** — *found 2026-12-07.* A live pull
+  request has run the check for the exempt maintainer only. A mock of the
+  GitHub API covers asking a contributor to sign, recording the signature on
+  `cla-signatures`, and authors with no GitHub account. **What would change the
+  answer:** the first pull request from another account.
 - **The README's "Who it is for" paragraph is inferred** — *written 2026-10-17
   from the existing docs, not from the author.* **What would change the answer:**
   the author rewriting it, or confirming it.
