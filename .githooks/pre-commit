@@ -1,6 +1,18 @@
 #!/bin/sh
-# Runs `check` in tool/ before every commit: lint, verify (anchors, parsed
-# tables, every link) and the tests. Enable once per clone with
+# Before every commit: scan the staged changes for secrets with gitleaks, then
+# run `check` in tool/ — lint, verify (anchors, parsed tables, every link) and
+# the tests. Enable once per clone with
 #   git config core.hooksPath .githooks
-# CI runs the full gate, `ship`, on push and pull request.
-cd "$(git rev-parse --show-toplevel)/tool" && exec mise run check
+# CI runs the full gate, `ship`, and the security checks on push and pull request.
+set -eu
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --redact --no-banner
+elif command -v mise >/dev/null 2>&1; then
+  mise exec -- gitleaks git --staged --redact --no-banner
+else
+  echo "pre-commit: gitleaks not found (run 'mise install' to install pinned tools)" >&2
+  exit 1
+fi
+cd "$root/tool" && exec mise run check
