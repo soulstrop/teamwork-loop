@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -232,6 +234,23 @@ def test_git_leaves_the_set_at_its_initial_version(tmp_path, catalogue):
     )
     assert (result.project / ".git").is_dir()
     assert "committed" in result.git or "failed" in result.git or "not installed" in result.git
+
+
+def test_git_ignores_the_repository_of_a_calling_hook(tmp_path, catalogue, monkeypatch):
+    if shutil.which("git") is None:
+        pytest.skip("git is not installed")
+    caller = tmp_path / "caller"
+    subprocess.run(["git", "init", "--quiet", str(caller)], check=True)
+    index = caller / ".git" / "index"
+    # What `git commit -a` exports to its pre-commit hook.
+    monkeypatch.setenv("GIT_DIR", str(caller / ".git"))
+    monkeypatch.setenv("GIT_INDEX_FILE", str(index))
+    result = create(
+        Answers(name="Hooked", destination=tmp_path / "hooked", git_init=True), catalogue
+    )
+    assert result.git.startswith("committed"), result.git
+    assert (result.project / ".git").is_dir()
+    assert not index.exists()
 
 
 def test_prose_is_filled_without_breaking_a_link():
