@@ -8,6 +8,7 @@ commit.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -78,15 +79,42 @@ def create(answers: Answers, catalogue: Catalogue) -> Result:
     return result
 
 
+# Variables that point git at a repository: `git rev-parse --local-env-vars`.
+# A git hook sets some of them, so a render run from a hook would otherwise
+# add the new project to the caller's repository instead of its own.
+_REPOSITORY_ENV = frozenset(
+    {
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_CONFIG",
+        "GIT_CONFIG_PARAMETERS",
+        "GIT_CONFIG_COUNT",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_IMPLICIT_WORK_TREE",
+        "GIT_GRAFT_FILE",
+        "GIT_INDEX_FILE",
+        "GIT_NO_REPLACE_OBJECTS",
+        "GIT_REPLACE_REF_BASE",
+        "GIT_PREFIX",
+        "GIT_SHALLOW_FILE",
+        "GIT_COMMON_DIR",
+    }
+)
+
+
 def _git(project: Path) -> str:
     """Initialise and commit, so the set's first version is in the history it assumes."""
+    env = {key: value for key, value in os.environ.items() if key not in _REPOSITORY_ENV}
     try:
         for command in (
             ["git", "init", "--quiet"],
             ["git", "add", "-A"],
             ["git", "commit", "--quiet", "-m", COMMIT_MESSAGE],
         ):
-            subprocess.run(command, cwd=project, check=True, capture_output=True, text=True)
+            subprocess.run(
+                command, cwd=project, env=env, check=True, capture_output=True, text=True
+            )
     except FileNotFoundError:
         return "git is not installed — the repository was not initialised"
     except subprocess.CalledProcessError as error:
