@@ -245,6 +245,10 @@ def test_git_ignores_the_repository_of_a_calling_hook(tmp_path, catalogue, monke
     # What `git commit -a` exports to its pre-commit hook.
     monkeypatch.setenv("GIT_DIR", str(caller / ".git"))
     monkeypatch.setenv("GIT_INDEX_FILE", str(index))
+    # An identity, which CI runners lack; it must still reach the new project's commit.
+    for role in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{role}_NAME", "Test")
+        monkeypatch.setenv(f"GIT_{role}_EMAIL", "test@example.invalid")
     result = create(
         Answers(name="Hooked", destination=tmp_path / "hooked", git_init=True), catalogue
     )
