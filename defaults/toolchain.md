@@ -1,6 +1,6 @@
 # Toolchain defaults
 
-The prior for the four tool roles, and for secrets. Taken unless the project has
+The prior for the five tool roles, and for secrets. Taken unless the project has
 a reason, and the reason is recorded in its ADR rather than here.
 
 ## The roles, and what fills them
@@ -11,10 +11,11 @@ a reason, and the reason is recorded in its ADR rather than here.
 | Toolchain manager | **mise** | Same file pins the tool versions, so a checkout and a CI runner agree without a second manifest |
 | Environment manager | **mise** profiles | Per-environment values reach a command without any script branching on which environment it is |
 | Dependency manager | **language-specific** — `uv` for Python | Resolution and locking belong to something that understands the ecosystem's version semantics |
+| Lint and hook runner | **hk** | One runner for linters, formatters and git hooks — during development, at pre-commit and in the gate |
 | Language | **Python**, unless the problem argues otherwise | |
 | Secrets | **fnox** | One seam between a store and a value |
 
-**Three of the four roles landing on one tool is a convenience, not a
+**Three of the five roles landing on one tool is a convenience, not a
 principle.** Nothing in the method assumes it, and a project that pins tools with
 one thing and runs tasks with another has broken nothing.
 
@@ -30,6 +31,18 @@ inside an isolated environment, never against what is installed on the
 machine.** A build that works because of what somebody `apt install`ed is
 reproducible by accident. It stops being reproducible on the day the machine
 changes, not the day the code does.
+
+## Linting, formatting and git hooks
+
+**`hk` is the standard runner for linting and formatting.** It manages the tools
+applied to the codebase during development (behind the `check` and `fmt` tasks),
+at pre-commit (and any other git hook where checks belong), and inside CI / the
+gate.
+
+One configuration drives development, pre-commit and CI, so hook scripts and
+task flags cannot drift apart. Its builtin steps also avoid maintaining ad-hoc
+per-tool wrappers. See [`../hk-builtins.md`](../hk-builtins.md) for the
+reference catalog of `hk`'s builtin linters and formatters by language.
 
 ## Secrets
 
@@ -64,3 +77,7 @@ Two rules travel with it:
 - **The deployment target dictates it.** A platform that expects a particular
   build shape wins the argument. The method needs the roles filled, not filled by
   anything in particular.
+- **One native tool covers linting and formatting with no multi-tool hook
+  orchestration**, or the team already standardises on another lint and hook
+  runner. Then departing from `hk` is cheaper than running two runners side by
+  side.

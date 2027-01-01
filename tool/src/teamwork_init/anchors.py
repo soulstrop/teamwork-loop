@@ -124,7 +124,7 @@ def _index_status(_answers: Answers, arg: str | None) -> str:
         ),
         "0002": (
             "| [0002](0002-tooling-roles.md) "
-            "| What fills the four tool roles, and what the gate covers | decided |"
+            "| What fills the five tool roles, and what the gate covers | decided |"
         ),
     }
     assert arg is not None
@@ -162,7 +162,7 @@ def _tooling_option(answers: Answers, _arg: str | None) -> str:
         [
             f"### A. {_roles_sentence(answers)}",
             _wrap(
-                "**For:** *(the case for it, in the terms the four roles ask for. Where "
+                "**For:** *(the case for it, in the terms the five roles ask for. Where "
                 "this is the house prior taken unchanged, one line and a citation is the "
                 "whole answer.)*"
             ),
@@ -206,6 +206,15 @@ def _tooling_decision(answers: Answers, _arg: str | None) -> str:
             )
         )
 
+    if answers.lint_and_hooks.strip().lower() == "hk":
+        paragraphs.append(
+            _wrap(
+                "See `hk-builtins.md` in the framework repository for the builtin "
+                "linters and formatters `hk` can run during development, at "
+                "pre-commit and in CI."
+            )
+        )
+
     if answers.secrets.strip():
         paragraphs.append(_wrap(f"**Secrets:** {answers.secrets.strip()}."))
 
@@ -223,6 +232,7 @@ ROLE_JOBS = {
     "toolchain_manager": "the toolchain",
     "environment_manager": "environments",
     "dependency_manager": "dependencies",
+    "lint_and_hooks": "linting, formatting and git hooks",
 }
 
 
@@ -235,7 +245,7 @@ def label(role: str) -> str:
 
 
 def _roles_sentence(answers: Answers) -> str:
-    """The four roles as one line, collapsing the common case of one tool filling several.
+    """The five roles as one line, collapsing the common case of one tool filling several.
 
     Phrased by the job rather than by the role — *mise for tasks, the toolchain
     and environments* — because that is how `defaults/README.md` writes the line

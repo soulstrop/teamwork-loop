@@ -29,7 +29,7 @@ then from the installed package. `TEAMWORK_FRAMEWORK` overrides both, and
 | Name, description, destination | The `README.md` title and opening, and the directory everything lands in |
 | Kind — spike · learning · on spec · production | ADR 0001 to `decided`, with the option chosen. The **Kind** line in `CLAUDE.md` |
 | The bar, in one sentence | `CLAUDE.md` and ADR 0001. Left blank, the placeholder stays |
-| The four tool roles, language, secrets | ADR 0002 to `decided`. The role table and the four task invocations in `CLAUDE.md` |
+| The five tool roles, language, secrets | ADR 0002 to `decided`. The role table and the four task invocations in `CLAUDE.md` |
 | Storage rung | A new ADR, if answered. *Not decided yet* writes nothing |
 | Design system | A new ADR, if the project has an interface and a choice was made |
 | Conditional documents | Deletes the rest, and every reference to them |

@@ -12,7 +12,8 @@ At step 0, each default is either taken or departed from, and the project's ADR
 records which in one line:
 
 > **Decision.** House default unchanged: mise for tasks, toolchain and
-> environment, and uv for dependencies. See [`defaults/toolchain.md`].
+> environment, uv for dependencies, and hk for linting, formatting and git hooks.
+> See [`defaults/toolchain.md`].
 
 > **Decision.** Departed from the storage default. The ladder puts this at
 > SQLite. It is Postgres here because two processes write concurrently and the
@@ -26,7 +27,7 @@ considered departure from an accident, and neither can you in four months.
 
 | Default | Covers | State |
 |---|---|---|
-| [`toolchain.md`](toolchain.md) | The four tool roles, secrets, and what the priors are | written |
+| [`toolchain.md`](toolchain.md) | The five tool roles, secrets, and what the priors are | written |
 | [`storage.md`](storage.md) | Exogenous formats, TOML, and a ladder to a specialised store | written |
 | [`language.md`](language.md) | What picks a language, and what overrides the prior | **to be filled in** |
 | [`design-system.md`](design-system.md) | The house style, the token boundary, and contributing back | written |

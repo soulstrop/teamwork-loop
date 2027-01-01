@@ -1,4 +1,4 @@
-# ADR 0002: What fills the four tool roles, and what the gate covers
+# ADR 0002: What fills the five tool roles, and what the gate covers
 
 - **Status:** proposed
 - **Date:** YYYY-MM-DD
@@ -11,7 +11,7 @@ requirements are the method's. The Options and Decision are this project's.*
 
 ## Problem
 
-The method depends on four jobs, and does not care what does them. It does care
+The method depends on five jobs, and does not care what does them. It does care
 that each is done by *something named*. The alternative in every case is a
 hand-built command that is correct on one machine.
 
@@ -21,10 +21,11 @@ hand-built command that is correct on one machine.
 | **Toolchain manager** | Pinned versions of the tools themselves, so two checkouts build the same way |
 | **Environment manager** | Per-environment configuration supplied to a command — connection strings, profiles, secret paths |
 | **Dependency manager** | Resolved, locked dependencies in an isolated environment, so a build does not depend on what is installed on the machine |
+| **Lint and hook runner** | One runner for the codebase's linters, formatters and git hooks — during development, at pre-commit and inside the gate |
 
 One tool may fill several. What matters is that none of them is *nobody*.
 
-Three requirements come with the roles and do not vary by project:
+Four requirements come with the roles and do not vary by project:
 
 **Run the task, not the tool it wraps.** A test runner invoked by hand points at
 whatever database the shell held. A migration tool invoked by hand runs as
@@ -38,6 +39,11 @@ spelling of the command in the shell history of somebody, where nothing reviews 
 **Builds resolve against a lockfile in an isolated environment.** A build that
 works because of what is installed globally is reproducible by accident. It stops
 being reproducible on the day the machine changes rather than the code.
+
+**One runner drives linting, formatting and git hooks.** Development (`check`,
+`fmt`), pre-commit hooks, and the gate run through the same configured linters
+and formatters rather than separate scripts or ad-hoc flags, so what passes
+locally and what runs on commit never disagree.
 
 ## Options considered
 

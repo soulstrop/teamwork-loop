@@ -83,7 +83,7 @@ It consumes the defaults and produces records:
 1. **[ADR 0001](template/docs/adr/0001-what-kind-of-project-this-is.md)** — what
    kind of project this is. First, because it sets the bar for every later rule.
    Its escalation triggers also stop a spike from quietly becoming a product.
-2. **[ADR 0002](template/docs/adr/0002-tooling-roles.md)** — the four tool roles
+2. **[ADR 0002](template/docs/adr/0002-tooling-roles.md)** — the five tool roles
    and what the gate covers.
 3. **[`README.md`](template/README.md)** — what the system is and who uses it.
 4. **[`docs/journeys/`](template/docs/journeys/README.md)** — a document per
@@ -102,7 +102,7 @@ git init && git add -A && git commit -m "Document set at its initial version"
 ```
 
 **Or run [`tool/`](tool/README.md)**, which is the same copy with the answers
-already rendered into it. It fills in the kind and its ADR, the four roles and
+already rendered into it. It fills in the kind and its ADR, the five roles and
 theirs, and the task names spelled for the chosen runner. It deletes the
 conditional documents this project has not earned, with every link to them. It
 asks the questions above and writes records 1, 2, 3 and 6. Journeys and the
@@ -117,9 +117,9 @@ Everything else grows as the project produces something to put in it. A document
 still at its seed content after three journeys has not earned its place. Delete
 it, or find out why nothing was routed to it.
 
-## The four tool roles
+## The five tool roles
 
-The method needs four jobs done and does not care what does them. Name the tools
+The method needs five jobs done and does not care what does them. Name the tools
 once, in [`CLAUDE.md`](template/CLAUDE.md). Record why in ADR 0002.
 
 | Role | Has to provide |
@@ -128,6 +128,7 @@ once, in [`CLAUDE.md`](template/CLAUDE.md). Record why in ADR 0002.
 | **Toolchain manager** | Pinned versions of the tools themselves |
 | **Environment manager** | Per-environment configuration supplied to a command |
 | **Dependency manager** | Locked dependencies in an isolated environment, so a build is reproducible |
+| **Lint and hook runner** | One runner for linters, formatters and git hooks — during development, at pre-commit and inside the gate |
 
 One tool often fills several. Nothing assumes the mapping is one-to-one, and
 nothing assumes a language. **Every document writes task names rather than

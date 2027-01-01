@@ -65,6 +65,7 @@ def verify(catalogue) -> int:
             "toolchain_manager": "Toolchain manager",
             "environment_manager": "Environment manager",
             "dependency_manager": "Dependency manager",
+            "lint_and_hooks": "Lint and hook runner",
             "language": "Language",
             "secrets": "Secrets",
         }[role]

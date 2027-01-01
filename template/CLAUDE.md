@@ -33,7 +33,7 @@ Two things are on at every kind and are not dials: **the named gate**, and
 
 ## Commands
 
-Four roles, filled by whatever this project chose. The reasoning is
+Five roles, filled by whatever this project chose. The reasoning is
 [ADR 0002](docs/adr/0002-tooling-roles.md). *Everything below refers to task
 names rather than commands.*
 
@@ -43,6 +43,7 @@ names rather than commands.*
 | Toolchain manager | *(unset)* |
 | Environment manager | *(unset)* |
 | Dependency manager | *(unset)* |
+| Lint and hook runner | *(unset)* |
 
 | Task | Runs | Invoke as |
 |---|---|---|
@@ -136,6 +137,9 @@ is done when the layer pass's step 8 is.
 - **A gate says nothing about what it does not look at.** Close a gap with a task
   that refuses, not a line in a document.
 - **Builds happen in an isolated, locked environment.**
+- **Run linters and formatters through the lint and hook runner** — during
+  development (`check` and `fmt`), at pre-commit, and in the gate, so all
+  three enforce the same rules.
 
 ## 6. Where a thing goes — ask in this order
 

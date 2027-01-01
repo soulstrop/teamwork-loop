@@ -26,7 +26,7 @@ than decided by it. What it produces is a record of decisions:
 1. **[ADR 0001](adr/0001-what-kind-of-project-this-is.md) — what kind of project
    this is.** First, because it sets the bar every later rule is calibrated
    against.
-2. **[ADR 0002](adr/0002-tooling-roles.md) — the four tool roles and what the
+2. **[ADR 0002](adr/0002-tooling-roles.md) — the five tool roles and what the
    gate covers.** The kind determines how much rigour the roles need, which is
    why it is second.
 3. **[`../README.md`](../README.md)** — what the system is and who uses it.

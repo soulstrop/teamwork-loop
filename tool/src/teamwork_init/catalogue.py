@@ -1,7 +1,7 @@
 """What the wizard knows, read out of the document set rather than restated.
 
 The dial table, the conditions under which a conditional document earns its
-place, and the house priors for the four tool roles all have one home each in the
+place, and the house priors for the five tool roles all have one home each in the
 framework. This module reads them at the moment they are needed. That keeps the
 tool's prompts and the documents they are about from ever disagreeing — and when
 a table is edited into a shape this cannot read, `verify` fails, which is the
