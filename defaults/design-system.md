@@ -1,6 +1,5 @@
 # Design system defaults
 
-**The prior: design decisions are intermediated by a design system, and the
 application never makes one directly.**
 
 There is an established house style. A project vendors it, references it, and
