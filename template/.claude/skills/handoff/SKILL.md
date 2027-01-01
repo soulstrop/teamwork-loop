@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Handoff for the journey in flight — rewrite it as current state and run its residue loop to zero. Use when pausing mid-journey, or resuming with a stale handoff. Triggers: "pausing here", "resuming J<N>", "update the handoff".
+description: "Handoff for the journey in flight — rewrite it as current state and run its residue loop to zero. Use when pausing mid-journey, or resuming with a stale handoff. Triggers: \"pausing here\", \"resuming J<N>\", \"update the handoff\"."
 ---
 
 # Handoff

@@ -5,6 +5,10 @@ yamllint = "1.38.0"
 gitleaks = "8.30.1"
 zizmor = "1.33.1"
 
+[tasks."docs:build"]
+description = "Render framework markdown pillars to a self-contained PDF bundle in dist/docs/"
+run = "build-docs . devflow template boot/README.md"
+
 [tasks."lint:workflows"]
 description = "Lint and security-scan GitHub Actions workflows and Dependabot config"
 run = '''
