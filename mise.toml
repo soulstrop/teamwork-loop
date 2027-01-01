@@ -1,4 +1,4 @@
-# Repository-wide security scanners. The tool's own tasks are in tool/mise.toml.
+# Repository-wide security scanners. DevFlow Boot's tasks are in boot/mise.toml.
 [tools]
 actionlint = "1.7.12"
 yamllint = "1.38.0"

@@ -193,14 +193,14 @@ def _tooling_decision(answers: Answers, _arg: str | None) -> str:
             paragraphs.append(
                 _wrap(
                     "Every other role is the house default unchanged — see "
-                    "`defaults/toolchain.md` in the framework repository, which is "
+                    "`devflow/defaults/toolchain.md` in the framework repository, which is "
                     "deliberately not copied into a project."
                 )
             )
     else:
         paragraphs.append(
             _wrap(
-                "**House default unchanged** — see `defaults/toolchain.md` in the "
+                "**House default unchanged** — see `devflow/defaults/toolchain.md` in the "
                 "framework repository, which is deliberately not copied into a "
                 "project, so that this decision has one spelling rather than two."
             )
@@ -209,8 +209,8 @@ def _tooling_decision(answers: Answers, _arg: str | None) -> str:
     if answers.lint_and_hooks.strip().lower() == "hk":
         paragraphs.append(
             _wrap(
-                "See `hk-builtins.md` in the framework repository for the builtin "
-                "linters and formatters `hk` can run during development, at "
+                "See `devflow/references/hk-builtins.md` in the framework repository for the "
+                "builtin linters and formatters `hk` can run during development, at "
                 "pre-commit and in CI."
             )
         )
@@ -248,7 +248,7 @@ def _roles_sentence(answers: Answers) -> str:
     """The five roles as one line, collapsing the common case of one tool filling several.
 
     Phrased by the job rather than by the role — *mise for tasks, the toolchain
-    and environments* — because that is how `defaults/README.md` writes the line
+    and environments* — because that is how `devflow/defaults/README.md` writes the line
     it expects to see cited back.
     """
     by_tool: dict[str, list[str]] = {}

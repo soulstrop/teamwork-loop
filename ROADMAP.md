@@ -19,7 +19,7 @@ items, and a per-journey handoff holds the burn-down. No tracker is needed.
 | # | Item | State |
 |---|---|---|
 | 1.1 | **Move `routing-and-sweep-spec.md` out of the template** to `design/2.0/`, and drop its references in `template/docs/README.md`, `template/docs/dev-process.md` and `USING-THIS-FRAMEWORK.md` | done |
-| 1.2 | **Record the process version in generated projects** — a `**Process:** 1.0.0` line in the template's `CLAUDE.md`, carried by both a manual copy and `teamwork-init`, and checked by `verify`. Versioning is in [`USING-THIS-FRAMEWORK.md`](USING-THIS-FRAMEWORK.md#versions) | done |
+| 1.2 | **Record the process version in generated projects** — a `**Process:** 1.0.0` line in the template's `CLAUDE.md`, carried by both a manual copy and `teamwork-init`, and checked by `verify`. Versioning is in [`devflow/README.md`](devflow/README.md#versions) | done |
 | 1.3 | **Tag `v1.0.0`** on `main`, once `ship` is green | next |
 | 1.4 | **End each release with a clean-up and a layer pass** — a clean-up list in the roadmap for residue too small for a journey, worked as one unit after the last journey. Then simplification by layer. Step 8 closes each | done |
 
@@ -43,14 +43,14 @@ way they already name commands, so the tracker can change without a rewrite.
 | 2.7 | **The roadmap shrinks** to *where we are* and each release's goal, with the journey tables generated from the tracker | 2.4, decision B |
 | 2.8 | **`teamwork-init` asks for the tracker** and renders its adapter into the project | 2.4 |
 | 2.9 | **A second adapter**, rough is enough — the test of whether the contract is right | 2.4, decision C |
-| 2.10 | **Six roles, not five**, in `USING-THIS-FRAMEWORK.md` and `README.md` | 2.1 |
+| 2.10 | **Six roles, not five**, in `devflow/README.md` and `README.md` | 2.1 |
 | 2.11 | **Migration guide, 1.0 to 2.0** | 2.5, 2.6, 2.7 |
 
 **Ordering.** 2.1 comes first because every other item is written against the
 contract. 2.9 comes before release, not after: a role with one implementation is
 a guess, and the contract should be corrected while nothing depends on it.
 
-**Sources.** [`design/2.0/routing-and-sweep-spec.md`](design/2.0/routing-and-sweep-spec.md)
+**Sources.** [`devflow/design/2.0/routing-and-sweep-spec.md`](devflow/design/2.0/routing-and-sweep-spec.md)
 is an earlier draft of a beads integration. Its commands and schema predate the
 real `bd`, so it is a source of ideas, not a specification. What to draw from it:
 

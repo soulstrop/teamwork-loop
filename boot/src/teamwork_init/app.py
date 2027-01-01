@@ -227,7 +227,7 @@ class ToolingStep(StepScreen):
     blurb = (
         "ADR 0002. The method needs each of these jobs done by something named, and "
         "does not care what. Prefilled with the house priors from "
-        "defaults/toolchain.md — change any of them and the departure gets a reason, "
+        "devflow/defaults/toolchain.md — change any of them and the departure gets a reason, "
         "because a departure recorded without one is indistinguishable from an "
         "accident."
     )
@@ -270,7 +270,7 @@ class ToolingStep(StepScreen):
 class StorageStep(StepScreen):
     title_text = "Where does this project's own data live?"
     blurb = (
-        "The ladder in defaults/storage.md: take the lowest rung that holds, and "
+        "The ladder in devflow/defaults/storage.md: take the lowest rung that holds, and "
         "record which rung and what would move you. Exogenous formats — a CSV "
         "somebody else publishes — are not this question. Answering writes an ADR; "
         "leaving it undecided writes nothing."
@@ -296,7 +296,7 @@ class StorageStep(StepScreen):
 class DesignStep(StepScreen):
     title_text = "What intermediates the design decisions?"
     blurb = (
-        "The prior in defaults/design-system.md: the application never makes a design "
+        "The prior in devflow/defaults/design-system.md: the application never makes a design "
         "decision directly, and tokens are the interface it may reference and may not "
         "define. A choice here writes an ADR; 'no interface' and 'not decided' write "
         "nothing."

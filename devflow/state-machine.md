@@ -4,7 +4,7 @@ This document renders the implicit hierarchical state machine described across t
 framework documentation and implemented in the repository tooling. It is a
 reference model derived from what exists on `main`:
 
-- **Method & lifecycle:** [`../USING-THIS-FRAMEWORK.md`](../USING-THIS-FRAMEWORK.md),
+- **Method & lifecycle:** [`README.md`](README.md),
   [`../template/CLAUDE.md`](../template/CLAUDE.md),
   [`../template/docs/dev-process.md`](../template/docs/dev-process.md),
   [`../template/docs/roadmap.md`](../template/docs/roadmap.md)
@@ -16,10 +16,11 @@ reference model derived from what exists on `main`:
   [`../template/.claude/skills/handoff/SKILL.md`](../template/.claude/skills/handoff/SKILL.md),
   [`../template/.claude/skills/step-8/SKILL.md`](../template/.claude/skills/step-8/SKILL.md)
 - **Tooling & gates:**
-  [`../tool/src/teamwork_init/app.py`](../tool/src/teamwork_init/app.py),
-  [`../tool/src/teamwork_init/plan.py`](../tool/src/teamwork_init/plan.py),
-  [`../tool/src/teamwork_init/cli.py`](../tool/src/teamwork_init/cli.py),
-  [`../tool/mise.toml`](../tool/mise.toml),
+  [`../boot/src/teamwork_init/app.py`](../boot/src/teamwork_init/app.py),
+  [`../boot/src/teamwork_init/plan.py`](../boot/src/teamwork_init/plan.py),
+  [`../boot/src/teamwork_init/cli.py`](../boot/src/teamwork_init/cli.py),
+  [`../boot/src/teamwork_init/verify.py`](../boot/src/teamwork_init/verify.py),
+  [`../boot/mise.toml`](../boot/mise.toml),
   [`../mise.toml`](../mise.toml),
   [`../.githooks/pre-commit`](../.githooks/pre-commit), and
   `.github/workflows/` (`ship.yml`, `security.yml`, `cla.yml`, `cla-trigger.yml`)
@@ -151,8 +152,8 @@ stateDiagram-v2
 
 ## 2. Step 0 Tooling State Machine (teamwork-init)
 
-[`../tool/src/teamwork_init/app.py`](../tool/src/teamwork_init/app.py) and
-[`../tool/src/teamwork_init/plan.py`](../tool/src/teamwork_init/plan.py)
+[`../boot/src/teamwork_init/app.py`](../boot/src/teamwork_init/app.py) and
+[`../boot/src/teamwork_init/plan.py`](../boot/src/teamwork_init/plan.py)
 implement `Step0_Scaffold` as a deterministic wizard (`WizardApp`) over one
 headless function (`create`). Pressing `Escape` saves quietly (`quiet=True`) and
 moves back one step; `Ctrl+Q` exits the app.
@@ -213,8 +214,8 @@ stateDiagram-v2
 |---|---|---|---|
 | **1. `NameStep`** | `name`, `description` (optional), `destination` | `destination` follows `cwd / slugify(name)` until edited directly (`destination_touched` latch, re-checked on `on_mount`). Refuses blank `name`, blank `destination`, framework root, path inside framework, non-directory, or non-empty directory (`check_destination`). | Title & intro for `README.md`; target directory |
 | **2. `KindStep`** | `kind` (`SPIKE`, `LEARNING`, `ON_SPEC`, `PRODUCTION`), `bar` (optional) | Live preview renders the matching dial column from `template/docs/dev-process.md` via `catalogue.dial_column()`. | `CLAUDE.md` `**Kind:**`/`**The bar:**`, `ADR 0001` set to `decided` |
-| **3. `ToolingStep`** | `task_runner` (`mise`), `toolchain_manager` (`mise`), `environment_manager` (`mise`), `dependency_manager` (`uv`), `lint_and_hooks` (`hk`), `language` (`Python`), `secrets` (`fnox`), `departure_reason` | Prefilled from `HOUSE_PRIOR` (mechanically verified against `defaults/toolchain.md`). Live preview shows `invocation(runner, "ship")`. Refuses blank `task_runner`. | Five tool rows & four task invocations in `CLAUDE.md`; `ADR 0002` (notes `hk-builtins.md` when `hk` is chosen) |
-| **4. `StorageStep`** | `rung` (`UNDECIDED` or ladder `0–4`), `rung_exit` (optional) | Labels parsed from `defaults/storage.md` ladder. | Extra ADR if decided; nothing written if `UNDECIDED` |
+| **3. `ToolingStep`** | `task_runner` (`mise`), `toolchain_manager` (`mise`), `environment_manager` (`mise`), `dependency_manager` (`uv`), `lint_and_hooks` (`hk`), `language` (`Python`), `secrets` (`fnox`), `departure_reason` | Prefilled from `HOUSE_PRIOR` (mechanically verified against `devflow/defaults/toolchain.md`). Live preview shows `invocation(runner, "ship")`. Refuses blank `task_runner`. | Five tool rows & four task invocations in `CLAUDE.md`; `ADR 0002` (notes `devflow/references/hk-builtins.md` when `hk` is chosen) |
+| **4. `StorageStep`** | `rung` (`UNDECIDED` or ladder `0–4`), `rung_exit` (optional) | Labels parsed from `devflow/defaults/storage.md` ladder. | Extra ADR if decided; nothing written if `UNDECIDED` |
 | **5. `DesignStep`** | `design_system` (`UNDECIDED`, `HOUSE`, `CLIENT`, `NONE`), `design_note` (optional) | — | Extra ADR for `HOUSE` or `CLIENT`; nothing written for `UNDECIDED` or `NONE` |
 | **6. `DocsStep`** | `conditional_docs` checkboxes | Entering `step == 5` populates `default_conditional_docs()` when `conditional_docs` is still empty: production adds deployment/observability/diagnostics; on-spec adds demo; persisting rung (`>= 2`) adds backups (and security for on-spec/production); active secrets tool adds security. | Passed to `prune()` |
 | **7. `ConfirmStep`** | `git_init` (`True`) | Displays `summarise()` preview (roles, gate invocation, kept/deleted docs, missing departure reason warning). Catches `InitError` and stays on screen. | Calls `plan.create()` |
@@ -384,7 +385,7 @@ stateDiagram-v2
 ### 4.4 Framework Repository Verification & Merge Gate
 
 This is the concrete state machine enforcing changes inside **this** repository
-(`teamwork-loop`), implemented across [`../tool/mise.toml`](../tool/mise.toml),
+(`teamwork-loop`), implemented across [`../boot/mise.toml`](../boot/mise.toml),
 [`../mise.toml`](../mise.toml), [`../.githooks/pre-commit`](../.githooks/pre-commit),
 and `.github/workflows/` (`ship.yml`, `security.yml`, `cla.yml`, `cla-trigger.yml`),
 plus the `main` branch ruleset requiring a pull request and all status checks.
@@ -394,7 +395,7 @@ stateDiagram-v2
     [*] --> Editing
 
     state "Editing on feature branch" as Editing
-    state "tool/ mise run check" as LocalCheck
+    state "boot/ mise run check" as LocalCheck
     state "Pre-commit hook (.githooks/pre-commit)" as PreCommit
     state "Pull Request against main" as PullRequest
     state "Merged to main" as MergedToMain
@@ -428,13 +429,13 @@ stateDiagram-v2
 
 | Gate / Check | Source | What it refuses |
 |---|---|---|
-| **`check`** (`tool/`) | [`../tool/mise.toml`](../tool/mise.toml) | `ruff check src tests`, `teamwork-init verify` (anchors, `HOUSE_PRIOR` vs `defaults/toolchain.md`, dial/ladder/conditional tables, process version, all markdown links & heading anchors), `pytest -q` |
-| **Pre-commit hook** | [`../.githooks/pre-commit`](../.githooks/pre-commit) | `gitleaks git --staged --redact --no-banner`, then `check` in `tool/` (enabled via `git config core.hooksPath .githooks`) |
+| **`check`** (`boot/`) | [`../boot/mise.toml`](../boot/mise.toml) | `ruff check src tests`, `teamwork-init verify` (anchors, `HOUSE_PRIOR` vs `devflow/defaults/toolchain.md`, dial/ladder/conditional tables, process version, all markdown links & heading anchors), `pytest -q` |
+| **Pre-commit hook** | [`../.githooks/pre-commit`](../.githooks/pre-commit) | `gitleaks git --staged --redact --no-banner`, then `check` in `boot/` (enabled via `git config core.hooksPath .githooks`) |
 | **`Ship/ship`** | `.github/workflows/ship.yml` | Runs `mise run ship`: `check` plus `python -m tests.render_every_kind` (16 rendered kind × conditional-doc combinations checked for broken links, missed anchors, and unfilled placeholders) |
 | **`Security Checks/security`** | `.github/workflows/security.yml`, [`../mise.toml`](../mise.toml) | `actionlint`, `yamllint`, `zizmor --offline`, and `gitleaks git` (full history + staged) |
 | **`cla`** | `.github/workflows/cla-trigger.yml`, `.github/workflows/cla.yml` | Checks PR author and every commit author against repo owner/bots (exempt) and `signatures/cla.json` on branch `cla-signatures`. Unlinked commit emails fail until fixed and commented `recheck`; unsigned contributors comment the exact `CLA.md` sentence |
 | **`CodeQL`** | Repository ruleset on `main` | Fails on `high_or_higher` security alerts or `errors` threshold |
-| **`TaggedRelease`** | [`../USING-THIS-FRAMEWORK.md`](../USING-THIS-FRAMEWORK.md#versions) | Tag `v` + `**Process:**` version in [`../template/CLAUDE.md`](../template/CLAUDE.md) once `ship` is green |
+| **`TaggedRelease`** | [`README.md`](README.md#versions) | Tag `v` + `**Process:**` version in [`../template/CLAUDE.md`](../template/CLAUDE.md) once `ship` is green |
 
 ---
 

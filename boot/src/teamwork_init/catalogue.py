@@ -15,7 +15,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-MARKER_FILES = ("USING-THIS-FRAMEWORK.md", "template", "defaults")
+MARKER_FILES = ("devflow/README.md", "template", "devflow/defaults")
 
 
 class CatalogueError(RuntimeError):
@@ -55,7 +55,7 @@ class ConditionalDoc:
 
 @dataclass(frozen=True)
 class LadderRung:
-    """One rung of the storage ladder, as `defaults/storage.md` states it."""
+    """One rung of the storage ladder, as `devflow/defaults/storage.md` states it."""
 
     number: int
     name: str
@@ -97,8 +97,8 @@ def load(root: Path | None = None) -> Catalogue:
         root=framework,
         dials=parse_dial_table(framework / "template" / "docs" / "dev-process.md"),
         conditional_docs=parse_conditional_table(framework / "template" / "docs" / "README.md"),
-        house_priors=parse_house_priors(framework / "defaults" / "toolchain.md"),
-        ladder=parse_storage_ladder(framework / "defaults" / "storage.md"),
+        house_priors=parse_house_priors(framework / "devflow" / "defaults" / "toolchain.md"),
+        ladder=parse_storage_ladder(framework / "devflow" / "defaults" / "storage.md"),
         process_version=parse_process_version(framework / "template" / "CLAUDE.md"),
     )
 
@@ -159,7 +159,7 @@ def parse_conditional_table(path: Path) -> tuple[ConditionalDoc, ...]:
 
 
 def parse_storage_ladder(path: Path) -> dict[int, LadderRung]:
-    """`defaults/storage.md`'s ladder: rung number -> what it holds and what moves you up."""
+    """`devflow/defaults/storage.md`: rung number -> what it holds and what moves you up."""
     table = _table_after(path, "## The ladder")
     _header, _separator, *body = _rows(table)
     ladder: dict[int, LadderRung] = {}
@@ -182,7 +182,7 @@ def parse_storage_ladder(path: Path) -> dict[int, LadderRung]:
 
 
 def parse_house_priors(path: Path) -> dict[str, str]:
-    """`defaults/toolchain.md`'s role table: role name -> the prior, as written."""
+    """`devflow/defaults/toolchain.md`'s role table: role name -> the prior, as written."""
     table = _table_after(path, "## The roles, and what fills them")
     _header, _separator, *body = _rows(table)
     priors = {row[0]: row[1] for row in body if len(row) >= 2 and row[0]}

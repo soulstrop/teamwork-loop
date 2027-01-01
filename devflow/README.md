@@ -1,7 +1,7 @@
 # Using this framework
 
 A document set for building software one journey at a time, with a collaborator
-that starts every session cold. Copy [`template/`](template/) into a new
+that starts every session cold. Copy [`../template/`](../template/) into a new
 repository, and it is the initial version. It gives an agent or a new human
 enough context to know where the project is, what is next, and how work is done
 here. It does this before a line of the project's own code exists.
@@ -9,8 +9,8 @@ here. It does this before a line of the project's own code exists.
 **On where this comes from.** The method is not one project's invention. It
 evolved across several, and this set of documents is the generalisation of it.
 What *is* one project is the evidence. The failures cited in
-[`dev-process.md`](template/docs/dev-process.md) and
-[`design-notes.md`](template/docs/design-notes.md) come mostly from one project.
+[`dev-process.md`](../template/docs/dev-process.md) and
+[`design-notes.md`](../template/docs/design-notes.md) come mostly from one project.
 It is the latest and fullest expression of the method, and it recorded them.
 
 So the cost of a rule stated plainly was usually paid more than once. The cost
@@ -23,8 +23,13 @@ sceptic. That is what the next project is for.
 | Layer | What it is | Copied into the project? |
 |---|---|---|
 | [`defaults/`](defaults/README.md) | Standing priors brought to a project rather than decided by it | **No** — read at step 0, cited by the ADRs |
-| [`template/`](template/) | The document set at its initial version | Yes, wholesale |
+| [`../template/`](../template/) | The document set at its initial version | Yes, wholesale |
 | The project | What the set grows into as journeys land | — |
+
+Also in `devflow/`: [`state-machine.md`](state-machine.md) renders the
+implicit workflow and tooling state machines, and
+[`references/hk-builtins.md`](references/hk-builtins.md) catalogs `hk`'s
+builtin linters and formatters.
 
 **Defaults are not copied**, and that is deliberate. A default copied into every
 repository becomes a second spelling of a decision the ADRs already hold. It
@@ -37,16 +42,16 @@ cites it in one line instead: *house default unchanged*, or *departed, because �
 one home. A second spelling is the copy that goes stale, and nothing tells you
 which one is wrong.
 
-**Except in outputs.** [`README.md`](template/README.md),
-[`demo.md`](template/docs/demo.md), [`data.md`](template/docs/data.md),
-[`ui-brief.md`](template/docs/ui-brief.md) and
-[`stakeholder-questions.md`](template/docs/stakeholder-questions.md) are written
+**Except in outputs.** [`README.md`](../template/README.md),
+[`demo.md`](../template/docs/demo.md), [`data.md`](../template/docs/data.md),
+[`ui-brief.md`](../template/docs/ui-brief.md) and
+[`stakeholder-questions.md`](../template/docs/stakeholder-questions.md) are written
 for an audience that will not follow a link. That audience is a reader on GitHub,
 a room at a demo, whoever looks after the database, a designer, or a stakeholder.
 They stand alone and may restate. Everything else links.
 
 **A third kind is generated**, and it is exempt from both rules because it cannot
-drift: [`history.md`](template/docs/history.md), a rendered bundle, an extracted
+drift: [`history.md`](../template/docs/history.md), a rendered bundle, an extracted
 list of lessons. A generated document is rebuilt from its source of truth and
 **never edited**. That is what makes a narrative history compatible with *history
 is `git log`* — the log stays authoritative and the narrative is a render of it.
@@ -80,19 +85,19 @@ journeys by an artifact of the method.
 
 It consumes the defaults and produces records:
 
-1. **[ADR 0001](template/docs/adr/0001-what-kind-of-project-this-is.md)** — what
+1. **[ADR 0001](../template/docs/adr/0001-what-kind-of-project-this-is.md)** — what
    kind of project this is. First, because it sets the bar for every later rule.
    Its escalation triggers also stop a spike from quietly becoming a product.
-2. **[ADR 0002](template/docs/adr/0002-tooling-roles.md)** — the five tool roles
+2. **[ADR 0002](../template/docs/adr/0002-tooling-roles.md)** — the five tool roles
    and what the gate covers.
-3. **[`README.md`](template/README.md)** — what the system is and who uses it.
-4. **[`docs/journeys/`](template/docs/journeys/README.md)** — a document per
+3. **[`README.md`](../template/README.md)** — what the system is and who uses it.
+4. **[`docs/journeys/`](../template/docs/journeys/README.md)** — a document per
    journey of the first release, from
-   [`TEMPLATE.md`](template/docs/journeys/TEMPLATE.md). Draft them all before
+   [`TEMPLATE.md`](../template/docs/journeys/TEMPLATE.md). Draft them all before
    building any.
-5. **[`docs/roadmap.md`](template/docs/roadmap.md)** — that inventory, grouped
+5. **[`docs/roadmap.md`](../template/docs/roadmap.md)** — that inventory, grouped
    into releases, with later releases held as sketches.
-6. **[`CLAUDE.md`](template/CLAUDE.md)** — the project profile, the dials, the
+6. **[`CLAUDE.md`](../template/CLAUDE.md)** — the project profile, the dials, the
    commands.
 
 ```bash
@@ -101,7 +106,7 @@ cd /path/to/new-project
 git init && git add -A && git commit -m "Document set at its initial version"
 ```
 
-**Or run [`tool/`](tool/README.md)**, which is the same copy with the answers
+**Or run [DevFlow Boot (`boot/`)](../boot/README.md)**, which is the same copy with the answers
 already rendered into it. It fills in the kind and its ADR, the five roles and
 theirs, and the task names spelled for the chosen runner. It deletes the
 conditional documents this project has not earned, with every link to them. It
@@ -110,7 +115,7 @@ roadmap are still yours, for the reason step 0 gives. `template/` stays directly
 the two paths lead to the same place.
 
 ```bash
-cd framework/tool && uv run teamwork-init
+cd framework/boot && uv run teamwork-init
 ```
 
 Everything else grows as the project produces something to put in it. A document
@@ -120,7 +125,7 @@ it, or find out why nothing was routed to it.
 ## The five tool roles
 
 The method needs five jobs done and does not care what does them. Name the tools
-once, in [`CLAUDE.md`](template/CLAUDE.md). Record why in ADR 0002.
+once, in [`CLAUDE.md`](../template/CLAUDE.md). Record why in ADR 0002.
 
 | Role | Has to provide |
 |---|---|
@@ -137,7 +142,7 @@ commands** — "the `ship` task" — so the runner can change without a rewrite.
 ## Versions
 
 The process has a version. Its home is the `**Process:**` line in
-[`template/CLAUDE.md`](template/CLAUDE.md). Every project carries that line,
+[`template/CLAUDE.md`](../template/CLAUDE.md). Every project carries that line,
 whether `teamwork-init` made the project or a manual copy did. Each release is
 tagged `v` plus that version.
 
@@ -161,17 +166,17 @@ when the tool changes, and it does not follow the process version.
 
 | File | Carries |
 |---|---|
-| [`CLAUDE.md`](template/CLAUDE.md) | The profile, the conventions, the eight-step loop |
-| [`docs/README.md`](template/docs/README.md) | The index, the routing map, the two session modes |
-| [`docs/dev-process.md`](template/docs/dev-process.md) | The method, the dials, and the evidence behind each claim |
-| [`docs/design-notes.md`](template/docs/design-notes.md) | Engineering rules that generalise, marked `[inherited]` |
-| [`docs/glossary.md`](template/docs/glossary.md) | The vocabulary of the work itself |
-| [`docs/adr/`](template/docs/adr/) | Lifecycle, sections, the template, and ADRs 0001–0002 |
-| [`docs/journeys/`](template/docs/journeys/) | Scope, numbering, the suffix rule, and a journey template |
-| [`docs/handoff/`](template/docs/handoff/) | The handoff's stated job, its shape, and the residue test |
-| [`docs/experiments.md`](template/docs/experiments.md) | Experiments on the process, as a menu |
-| [`docs/inbox/`](template/docs/inbox/README.md), [`docs/references/`](template/docs/references/README.md) | The two categories for material that is not yet, or never, a document |
-| [`.claude/skills/`](template/.claude/skills/) | `handoff` and `step-8` — the two procedures with the highest skip risk |
+| [`CLAUDE.md`](../template/CLAUDE.md) | The profile, the conventions, the eight-step loop |
+| [`docs/README.md`](../template/docs/README.md) | The index, the routing map, the two session modes |
+| [`docs/dev-process.md`](../template/docs/dev-process.md) | The method, the dials, and the evidence behind each claim |
+| [`docs/design-notes.md`](../template/docs/design-notes.md) | Engineering rules that generalise, marked `[inherited]` |
+| [`docs/glossary.md`](../template/docs/glossary.md) | The vocabulary of the work itself |
+| [`docs/adr/`](../template/docs/adr/) | Lifecycle, sections, the template, and ADRs 0001–0002 |
+| [`docs/journeys/`](../template/docs/journeys/) | Scope, numbering, the suffix rule, and a journey template |
+| [`docs/handoff/`](../template/docs/handoff/) | The handoff's stated job, its shape, and the residue test |
+| [`docs/experiments.md`](../template/docs/experiments.md) | Experiments on the process, as a menu |
+| [`docs/inbox/`](../template/docs/inbox/README.md), [`docs/references/`](../template/docs/references/README.md) | The two categories for material that is not yet, or never, a document |
+| [`.claude/skills/`](../template/.claude/skills/) | `handoff` and `step-8` — the two procedures with the highest skip risk |
 
 **Skeleton** — a stated job, a structure, nothing to say yet. `README.md`,
 `roadmap.md`, `architecture.md`, `stakeholder-questions.md`.
@@ -182,18 +187,18 @@ conditions are escalation triggers in ADR 0001.
 
 | File | Earns its place when |
 |---|---|
-| [`deployment.md`](template/docs/deployment.md) | There is somewhere to deploy |
-| [`data.md`](template/docs/data.md) | Somebody else looks after the store |
-| [`security.md`](template/docs/security.md) | There is a credential worth stealing, personal data, money, or untrusted input |
-| [`observability.md`](template/docs/observability.md) | Something runs where nobody watches it |
-| [`auditability.md`](template/docs/auditability.md) | Somebody will ask *who did this* |
-| [`diagnostics.md`](template/docs/diagnostics.md) | Somebody who is not a developer will report a problem |
-| [`backups.md`](template/docs/backups.md) | There is data that cannot be regenerated |
-| [`ui-brief.md`](template/docs/ui-brief.md) | Design is done by somebody else |
-| [`demo.md`](template/docs/demo.md) | The work has to be shown to a room |
+| [`deployment.md`](../template/docs/deployment.md) | There is somewhere to deploy |
+| [`data.md`](../template/docs/data.md) | Somebody else looks after the store |
+| [`security.md`](../template/docs/security.md) | There is a credential worth stealing, personal data, money, or untrusted input |
+| [`observability.md`](../template/docs/observability.md) | Something runs where nobody watches it |
+| [`auditability.md`](../template/docs/auditability.md) | Somebody will ask *who did this* |
+| [`diagnostics.md`](../template/docs/diagnostics.md) | Somebody who is not a developer will report a problem |
+| [`backups.md`](../template/docs/backups.md) | There is data that cannot be regenerated |
+| [`ui-brief.md`](../template/docs/ui-brief.md) | Design is done by somebody else |
+| [`demo.md`](../template/docs/demo.md) | The work has to be shown to a room |
 
 **Generated** — produced by a task, never edited.
-[`history.md`](template/docs/history.md).
+[`history.md`](../template/docs/history.md).
 
 ## What this fixes from the project it was generalised from
 

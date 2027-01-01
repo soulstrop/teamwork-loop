@@ -41,7 +41,7 @@ gate.
 
 One configuration drives development, pre-commit and CI, so hook scripts and
 task flags cannot drift apart. Its builtin steps also avoid maintaining ad-hoc
-per-tool wrappers. See [`../hk-builtins.md`](../hk-builtins.md) for the
+per-tool wrappers. See [`../references/hk-builtins.md`](../references/hk-builtins.md) for the
 reference catalog of `hk`'s builtin linters and formatters by language.
 
 ## Secrets

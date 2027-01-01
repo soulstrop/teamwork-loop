@@ -7,9 +7,9 @@ is used for. The full texts are in [`LICENSES/`](LICENSES/).
 
 | Path | Licence | Full text |
 |---|---|---|
-| `tool/` | GNU Affero General Public License v3.0 only (`AGPL-3.0-only`) | [`LICENSES/AGPL-3.0-only.txt`](LICENSES/AGPL-3.0-only.txt) |
+| `boot/` | GNU Affero General Public License v3.0 only (`AGPL-3.0-only`) | [`LICENSES/AGPL-3.0-only.txt`](LICENSES/AGPL-3.0-only.txt) |
 | `template/` | CC0 1.0 Universal (`CC0-1.0`) — public domain dedication | [`LICENSES/CC0-1.0.txt`](LICENSES/CC0-1.0.txt) |
-| Everything else — `README.md`, `USING-THIS-FRAMEWORK.md`, `defaults/` | Creative Commons Attribution-ShareAlike 4.0 International (`CC-BY-SA-4.0`) | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
+| Everything else — `README.md`, `ROADMAP.md`, `devflow/` | Creative Commons Attribution-ShareAlike 4.0 International (`CC-BY-SA-4.0`) | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
 
 **Why `template/` is public domain.** It is copied into other people's
 repositories and becomes their project's own documents. Those projects owe

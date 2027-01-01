@@ -2,7 +2,7 @@
 
 Standing priors, brought to a project rather than decided by it. These are an
 **input to step 0**. They are deliberately not copied into
-[`../template/`](../template/). A default copied into every repository becomes a
+[`../../template/`](../../template/). A default copied into every repository becomes a
 second spelling of a decision the ADRs already hold. It then goes stale per
 project, and still looks authoritative.
 
@@ -13,7 +13,7 @@ records which in one line:
 
 > **Decision.** House default unchanged: mise for tasks, toolchain and
 > environment, uv for dependencies, and hk for linting, formatting and git hooks.
-> See [`defaults/toolchain.md`].
+> See [`devflow/defaults/toolchain.md`].
 
 > **Decision.** Departed from the storage default. The ladder puts this at
 > SQLite. It is Postgres here because two processes write concurrently and the

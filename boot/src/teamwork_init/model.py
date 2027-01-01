@@ -17,7 +17,7 @@ from pathlib import Path
 
 # The house priors, as concrete values the wizard can prefill.
 #
-# defaults/toolchain.md states these in prose; these are the machine-usable
+# devflow/defaults/toolchain.md states these in prose; these are the machine-usable
 # reading of that prose, not a second copy of it. `verify` asserts that each
 # value below still appears in the corresponding row of that table, so a change
 # to the default fails the check rather than drifting silently.
@@ -65,7 +65,7 @@ class Kind(Enum):
 
 
 class Rung(Enum):
-    """A position on the ladder in `defaults/storage.md`.
+    """A position on the ladder in `devflow/defaults/storage.md`.
 
     Only the number lives here. What each rung holds and what moves you up it are
     read out of that file at runtime — see `catalogue.parse_storage_ladder` —
@@ -90,7 +90,7 @@ class Rung(Enum):
 
 
 class DesignSystem(Enum):
-    """What intermediates design decisions — the prior is in `defaults/design-system.md`."""
+    """What intermediates design decisions — the prior is in `devflow/defaults/design-system.md`."""
 
     UNDECIDED = "Not decided yet"
     HOUSE = "The house design system, vendored"
