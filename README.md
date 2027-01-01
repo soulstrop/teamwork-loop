@@ -17,7 +17,7 @@ mistakes come back every session unless something written down prevents them.
 
 | Directory | What it is |
 |---|---|
-| `devflow/` | The development flow — guide, standing priors (`defaults/`), state machine, references (`hk-builtins.md`), and future release drafts (`design/`). Read and cited, **not** copied |
+| `devflow/` | The development flow — guide, glossary (`GLOSSARY.md`), standing priors (`defaults/`), state machine, references (`hk-builtins.md`), and future release drafts (`design/`). Read and cited, **not** copied |
 | `template/` | The document set at its initial version. Copied wholesale into a new project |
 | `boot/` | **DevFlow Boot** (`teamwork-init`) — TUI, headless scaffolder, and repository verifier |
 
@@ -31,7 +31,7 @@ cd /path/to/new-project
 git init && git add -A && git commit -m "Document set at its initial version"
 ```
 
-Or with the wizard. It asks what kind of project this is and which tools fill
+Or with DevFlow Boot. It asks what kind of project this is and which tools fill
 each role. Then it writes the first two ADRs, `README.md` and `CLAUDE.md`, and
 deletes the documents the project has not earned:
 
@@ -47,8 +47,11 @@ Either way, the next step is to draft the first release's journeys.
 two rules the set obeys, the planning and implementation session modes, step 0,
 and what each file arrives carrying.
 
-**[devflow/state-machine.md](devflow/state-machine.md)** — the workflow and
-tooling rendered as hierarchical state machines.
+**[devflow/GLOSSARY.md](devflow/GLOSSARY.md)** — vocabulary, disambiguations,
+and rejected names across `teamwork-loop`, `devflow/`, `template/`, and `boot/`.
+
+**[devflow/state-machine.md](devflow/state-machine.md)** — DevFlow and DevFlow
+Boot rendered as hierarchical state machines.
 
 **[ROADMAP.md](ROADMAP.md)** — what is left to build for the framework itself,
 including the 2.0 bring-your-own-tracker release.
@@ -60,5 +63,5 @@ toolchain prior in [`devflow/defaults/toolchain.md`](devflow/defaults/toolchain.
 ## Licence
 
 `template/` is public domain (CC0), so a project built from it owes nothing for
-its own documents. `boot/` is AGPL-3.0, and `devflow/` and the writing about the
-method are CC BY-SA 4.0. Details in [LICENSE.md](LICENSE.md).
+its own documents. `boot/` is AGPL-3.0, and `devflow/` and the writing about
+DevFlow are CC BY-SA 4.0. Details in [LICENSE.md](LICENSE.md).

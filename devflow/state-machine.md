@@ -1,10 +1,11 @@
-# Development Workflow State Machine
+# DevFlow State Machine
 
 This document renders the implicit hierarchical state machine described across the
 framework documentation and implemented in the repository tooling. It is a
 reference model derived from what exists on `main`:
 
-- **Method & lifecycle:** [`README.md`](README.md),
+- **DevFlow & lifecycle:** [`README.md`](README.md),
+  [`GLOSSARY.md`](GLOSSARY.md),
   [`../template/CLAUDE.md`](../template/CLAUDE.md),
   [`../template/docs/dev-process.md`](../template/docs/dev-process.md),
   [`../template/docs/roadmap.md`](../template/docs/roadmap.md)
@@ -41,7 +42,7 @@ Four nested loops run at widening scope, with two distinct session modes
 
 ## 1. Macro Development Lifecycle
 
-The top-level workflow moves from Step 0 initialisation through release
+The top-level devflow moves from Step 0 initialisation through release
 boundaries, per-journey eight-step execution, and release-end consolidation.
 Two cross-cutting transitions — the **Process loop** and **Kind promotion** —
 can fire from anywhere in the lifecycle.
@@ -130,8 +131,8 @@ stateDiagram-v2
 
 | State | Session mode | Entry condition | Key artifacts | Guards & exit triggers | Dial modulation |
 |---|---|---|---|---|---|
-| **`Step0_Scaffold`** | Init | Fresh repo or empty target dir | `CLAUDE.md`, `README.md`, `ADR 0001`, `ADR 0002`, optional storage/design ADRs | See [Section 2](#2-step-0-tooling-state-machine-teamwork-init) for wizard & pipeline guards | Sets `ADR 0001` kind and initial dials |
-| **`Step0_Plan`** | Planning | Template rendered into repo | `docs/journeys/J*.md`, `docs/roadmap.md`, `README.md`, `**The bar:**` | All Release 1 journey docs drafted before building any | Always required (not automated by wizard) |
+| **`Step0_Scaffold`** | Init | Fresh repo or empty target dir | `CLAUDE.md`, `README.md`, `ADR 0001`, `ADR 0002`, optional storage/design ADRs | See [Section 2](#2-step-0-tooling-state-machine-devflow-boot) for DevFlow Boot & pipeline guards | Sets `ADR 0001` kind and initial dials |
+| **`Step0_Plan`** | Planning | Template rendered into repo | `docs/journeys/J*.md`, `docs/roadmap.md`, `README.md`, `**The bar:**` | All Release 1 journey docs drafted before building any | Always required (not automated by DevFlow Boot) |
 | **`ReleaseBoundary`** | Planning | Start of Release 2+, or after Release End | `docs/roadmap.md`, `docs/journeys/`, `docs/inbox/` | Promote sketches to journey docs; sweep `docs/inbox/`; check `ADR 0001` escalation triggers | `Documents beyond roadmap + journeys` |
 | **`ColdStart`** | Implementation | `start J<N>` or resuming session | Reads in order: `roadmap.md` → `handoff/` → journey doc → previous journey E2E → source | Branches to `Paused_Handoff` if a handoff file exists; otherwise starts `Step1_JourneyDoc` | Context budget excludes other journeys, inbox, experiments |
 | **`Step1_JourneyDoc`** | Implementation | No handoff; new journey | `docs/journeys/JN-name.md` (from `TEMPLATE.md`) | Actor, precondition, steps, outcome, edge cases defined; cites rules rather than restating | Always on |
@@ -150,11 +151,11 @@ stateDiagram-v2
 
 ---
 
-## 2. Step 0 Tooling State Machine (teamwork-init)
+## 2. Step 0 Tooling State Machine (DevFlow Boot)
 
 [`../boot/src/teamwork_init/app.py`](../boot/src/teamwork_init/app.py) and
 [`../boot/src/teamwork_init/plan.py`](../boot/src/teamwork_init/plan.py)
-implement `Step0_Scaffold` as a deterministic wizard (`WizardApp`) over one
+implement `Step0_Scaffold` as a deterministic DevFlow Boot TUI (`WizardApp`) over one
 headless function (`create`). Pressing `Escape` saves quietly (`quiet=True`) and
 moves back one step; `Ctrl+Q` exits the app.
 
@@ -208,7 +209,7 @@ stateDiagram-v2
     DoneScreen --> [*] : Done / q
 ```
 
-### Wizard steps, guards, and pipeline details
+### DevFlow Boot steps, guards, and pipeline details
 
 | Step / Phase | Inputs & defaults | Live behaviour & guards | Output produced |
 |---|---|---|---|
@@ -337,7 +338,7 @@ Derived directly from [`../template/docs/adr/README.md`](../template/docs/adr/RE
 ```mermaid
 stateDiagram-v2
     [*] --> proposed
-    proposed --> decided : Step 0 wizard or decision agreed
+    proposed --> decided : Step 0 DevFlow Boot or decision agreed
     decided --> reopened : Reconsider-this-if condition fires
     reopened --> decided : original decision survives (Reconsideration kept)
     decided --> superseded : new ADR added with Supersedes link

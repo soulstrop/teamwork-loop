@@ -16,7 +16,7 @@ a reason, and the reason is recorded in its ADR rather than here.
 | Secrets | **fnox** | One seam between a store and a value |
 
 **Three of the five roles landing on one tool is a convenience, not a
-principle.** Nothing in the method assumes it, and a project that pins tools with
+principle.** Nothing in DevFlow assumes it, and a project that pins tools with
 one thing and runs tasks with another has broken nothing.
 
 ## Why the dependency manager stays separate
@@ -75,7 +75,7 @@ Two rules travel with it:
 - **The ecosystem has a strong native answer** that already fills three roles —
   some do, and adding `mise` on top is a layer that has to be explained.
 - **The deployment target dictates it.** A platform that expects a particular
-  build shape wins the argument. The method needs the roles filled, not filled by
+  build shape wins the argument. DevFlow needs the roles filled, not filled by
   anything in particular.
 - **One native tool covers linting and formatting with no multi-tool hook
   orchestration**, or the team already standardises on another lint and hook

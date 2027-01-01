@@ -29,7 +29,10 @@ def main(argv: list[str] | None = None) -> int:
         nargs="?",
         default="wizard",
         choices=["wizard", "verify"],
-        help="wizard (default), or verify that every anchor and parsed table still resolves",
+        help=(
+            "run the DevFlow Boot TUI (default), or verify that every anchor "
+            "and parsed table still resolves"
+        ),
     )
     arguments = parser.parse_args(argv)
 

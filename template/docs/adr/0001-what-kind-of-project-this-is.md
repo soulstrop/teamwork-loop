@@ -6,13 +6,13 @@
 - **Superseded by:** —
 
 *Written at step 0, before anything else. The Problem and the options below come
-with the method. The Decision is this project's. Set the status to `decided` when
+with DevFlow. The Decision is this project's. Set the status to `decided` when
 it is written, and copy the resulting dial settings into the table at the top of
 [`../../CLAUDE.md`](../../CLAUDE.md).*
 
 ## Problem
 
-The method assumes a quality bar and never states it. Take deploying every
+DevFlow assumes a quality bar and never states it. Take deploying every
 journey, testing against real dependencies, asserting accessibility, and writing
 a record for every decision. Each is correct for something that will run for
 years in front of people who did not choose it. Each is waste on a spike that
@@ -76,7 +76,7 @@ written down, since the deferrals are the pitch's fine print.
 Will run in front of people who did not choose it, for years, maintained by
 somebody who is not here yet.
 
-**For:** every rule in the method was paid for by a project of this kind.
+**For:** every rule in DevFlow was paid for by a project of this kind.
 
 **Against:** the full cost — roughly half a line of documentation per line of
 source, on the evidence available. Affordable only because each document has one

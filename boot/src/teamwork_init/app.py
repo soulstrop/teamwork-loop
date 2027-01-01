@@ -225,7 +225,7 @@ class KindStep(StepScreen):
 class ToolingStep(StepScreen):
     title_text = "What fills the five tool roles?"
     blurb = (
-        "ADR 0002. The method needs each of these jobs done by something named, and "
+        "ADR 0002. DevFlow needs each of these jobs done by something named, and "
         "does not care what. Prefilled with the house priors from "
         "devflow/defaults/toolchain.md — change any of them and the departure gets a reason, "
         "because a departure recorded without one is indistinguishable from an "
@@ -465,7 +465,7 @@ def report(result: Result, answers: Answers) -> str:
 
     lines += [
         "",
-        "Step 0 is not finished. What the wizard cannot answer for you:",
+        "Step 0 is not finished. What DevFlow Boot cannot answer for you:",
         "",
         "• docs/journeys/ — a document per journey of the first release, from",
         "TEMPLATE.md. Draft them all before building any: drafting is what",
@@ -511,7 +511,7 @@ class WizardApp(App[None]):
         self.result: Result | None = None
 
     def on_mount(self) -> None:
-        self.title = "teamwork-init"
+        self.title = "DevFlow Boot"
         self.sub_title = "step 0"
         self.goto(0)
 

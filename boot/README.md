@@ -1,7 +1,7 @@
 # DevFlow Boot (`teamwork-init`)
 
-Step 0 as a wizard. It asks what the project is called, what kind of project it
-is, and what fills the roles the method needs filled. Then it copies
+Step 0, bootstrapped. It asks what the project is called, what kind of project it
+is, and what fills the roles DevFlow needs filled. Then it copies
 [`../template/`](../template/) into a new directory with those answers rendered
 into it. It deletes the conditional documents this project has not earned, and
 commits the result.
@@ -13,7 +13,7 @@ terminal, which is what lets the gate render every project kind on every commit.
 
 ```
 cd boot
-uv run teamwork-init                    # the wizard
+uv run teamwork-init                    # the DevFlow Boot TUI
 uv run teamwork-init verify             # the assertion that keeps it honest
 uv run teamwork-init --framework ~/src/teamwork-loop   # from anywhere else
 ```
@@ -42,12 +42,12 @@ of the template. An unwritten sentence should look unwritten.
 
 **`template/` stays byte-identical.** The manual path in
 [`../devflow/README.md`](../devflow/README.md) — `cp -r template/.
-new-project/` — keeps working, and this tool is a convenience over it rather than
+new-project/` — keeps working, and DevFlow Boot is a convenience over it rather than
 a replacement for it. The consequence is that the placeholders are the prose ones
 already in the documents (`*(unset)*`, `*(Project name)*`, `YYYY-MM-DD`) and the
 tool holds a copy of those strings in
 [`anchors.toml`](src/teamwork_init/anchors.toml). A copy in two places is exactly
-what the method warns about, so:
+what DevFlow warns about, so:
 
 **`verify` is the mechanical half.** It asserts every anchor occurs *exactly
 once* in the template file it names, and that every renderer exists. It asserts
@@ -61,7 +61,7 @@ out of the documents when it needs them. These are the dial table, the condition
 under which a conditional document earns its place, the storage ladder and the
 house priors. They come from `template/docs/dev-process.md`,
 `template/docs/README.md`, `devflow/defaults/storage.md` and `devflow/defaults/toolchain.md`. So
-the prompts of the wizard cannot disagree with the documents they are about. What
+the prompts of DevFlow Boot cannot disagree with the documents they are about. What
 the tool owns is the *shape* of an answer and its judgement about what to pre-select, which is nobody else's.
 
 The one deliberate exception is `HOUSE_PRIOR` in
@@ -88,7 +88,7 @@ paragraph goes with `diagnostics.md`, since that paragraph exists to point at it
 
 ## What it pre-selects, and why that is a guess
 
-Every condition in `docs/README.md` is about a fact the wizard did not ask for.
+Every condition in `docs/README.md` is about a fact DevFlow Boot did not ask for.
 Examples are whether somebody else looks after the store, or whether the work has
 to be shown to a room. So the pre-selection is inferred from the answers it
 *does* have:
@@ -101,7 +101,7 @@ to be shown to a room. So the pre-selection is inferred from the answers it
 All of them toggle.
 
 The bias is deliberate. A document deleted at step 0 costs one `git show` to
-restore. A document seeded and never noticed is one the method says tells you
+restore. A document seeded and never noticed is one DevFlow says tells you
 something three journeys later, when nobody listens.
 
 ## What it does not do
@@ -109,7 +109,7 @@ something three journeys later, when nobody listens.
 **Journeys and the roadmap.** Step 0 produces six things and this covers four of
 them. A draft of the journeys of the first release surfaces the ordering, the
 shared rules and the questions that belong to somebody else. That is an argument
-against typing them into a form. So the wizard names them as what is left
+against typing them into a form. So DevFlow Boot names them as what is left
 instead.
 
 ## Modules

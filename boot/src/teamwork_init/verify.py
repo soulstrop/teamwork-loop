@@ -53,7 +53,7 @@ def run(catalogue: Catalogue) -> int:
         print(f"teamwork-init: {problem}", file=sys.stderr)
     if problems:
         print(
-            f"\n{len(problems)} problem(s). The tool and the document set have drifted.",
+            f"\n{len(problems)} problem(s). DevFlow Boot and the document set have drifted.",
             file=sys.stderr,
         )
         return 1

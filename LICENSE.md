@@ -15,8 +15,8 @@ is used for. The full texts are in [`LICENSES/`](LICENSES/).
 repositories and becomes their project's own documents. Those projects owe
 nothing for it: no attribution, no notice, no licence of their own to match.
 
-**Why the rest is copyleft.** Anyone may use, change and share the tool and the
-writing about the method. A changed version must go out under the same terms.
+**Why the rest is copyleft.** Anyone may use, change and share DevFlow Boot and
+the writing about DevFlow. A changed version must go out under the same terms.
 
 ## Contributions
 

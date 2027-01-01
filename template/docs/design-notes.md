@@ -9,7 +9,7 @@ has already paid for.
 What a screen must do is a [journey](journeys/README.md). A rule earns a place
 here when it is **actionable in advance** and would otherwise be re-learned.
 
-**Provenance is marked.** `[inherited]` came with the method — paid for
+**Provenance is marked.** `[inherited]` came with DevFlow — paid for
 elsewhere, kept because it kept recurring. Everything else carries the journey
 that produced it, which is the pointer into `git log` where the narrative lives.
 A rule that survives contact with this project can drop its `[inherited]` mark

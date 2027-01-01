@@ -2,7 +2,7 @@
 
 ## Where we are
 
-`main` is the roadmap-and-handoff method. One item stands between `main` and
+`main` is the roadmap-and-handoff devflow. One item stands between `main` and
 **1.0**: tag it.
 Release **2.0** turns the issue tracker into a sixth tool role — bring your own, with
 beads as the default — and is not started.
@@ -11,7 +11,7 @@ This document is what is left to build *for the framework itself*. The roadmap a
 project gets is [`template/docs/roadmap.md`](template/docs/roadmap.md), and this
 one borrows its shape.
 
-## Release 1.0 — the roadmap-and-handoff method, released
+## Release 1.0 — the roadmap-and-handoff devflow, released
 
 Work is tracked in markdown: `roadmap.md` holds the journey inventory and open
 items, and a per-journey handoff holds the burn-down. No tracker is needed.
@@ -70,7 +70,7 @@ Each carries the event that would settle it.
   Or treat a Dolt remote as the source of truth. *Leaning: commit the export*,
   because it keeps the strict 1.0 axiom true for beads projects. **What would
   change the answer:** the export proving unreliable as a restore path, or
-  `bd init --from-jsonl` losing anything the method relies on.
+  `bd init --from-jsonl` losing anything DevFlow relies on.
 - **B. How much of the roadmap is generated.** Prose with generated tables, or
   wholly generated, or dropped in favour of the tracker's own views. *Leaning:
   prose plus generated tables*, since *where we are* is prose, not data.

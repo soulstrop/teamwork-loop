@@ -3,7 +3,7 @@
 Everything else in [`README.md`](README.md) is about the system. This is about
 the *process* — what is done, why, and what it cost.
 
-**How to read a claim here.** The method evolved across several projects, but the
+**How to read a claim here.** DevFlow evolved across several projects, but the
 evidence written down comes mostly from one, because that project recorded it. So a rule stated plainly was usually paid for more than once. A
 rule stated *with a citation* was paid for at least once in a way somebody
 wrote down. The citation is there so you can judge whether it travels. Where
@@ -18,7 +18,7 @@ process** — the process loop in §8. Add to it. It is not read-only.
 
 Before the first journey, and it is not a journey: there is no actor, and nothing
 an end-to-end test could assert. Calling it J1 would offset every project's
-numbering by an artifact of the method.
+numbering by an artifact of DevFlow.
 
 What it consumes is **defaults** — standing priors brought to the project rather
 than decided by it. What it produces is a record of decisions:

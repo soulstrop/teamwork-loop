@@ -1,4 +1,4 @@
-# Using this framework
+# DevFlow
 
 A document set for building software one journey at a time, with a collaborator
 that starts every session cold. Copy [`../template/`](../template/) into a new
@@ -6,12 +6,12 @@ repository, and it is the initial version. It gives an agent or a new human
 enough context to know where the project is, what is next, and how work is done
 here. It does this before a line of the project's own code exists.
 
-**On where this comes from.** The method is not one project's invention. It
+**On where this comes from.** DevFlow is not one project's invention. It
 evolved across several, and this set of documents is the generalisation of it.
 What *is* one project is the evidence. The failures cited in
 [`dev-process.md`](../template/docs/dev-process.md) and
 [`design-notes.md`](../template/docs/design-notes.md) come mostly from one project.
-It is the latest and fullest expression of the method, and it recorded them.
+It is the latest and fullest expression of DevFlow, and it recorded them.
 
 So the cost of a rule stated plainly was usually paid more than once. The cost
 of a rule stated *with a citation* was paid at least once, and somebody wrote it
@@ -26,8 +26,9 @@ sceptic. That is what the next project is for.
 | [`../template/`](../template/) | The document set at its initial version | Yes, wholesale |
 | The project | What the set grows into as journeys land | — |
 
-Also in `devflow/`: [`state-machine.md`](state-machine.md) renders the
-implicit workflow and tooling state machines, and
+Also in `devflow/`: [`GLOSSARY.md`](GLOSSARY.md) defines the repository's
+vocabulary and rejected names, [`state-machine.md`](state-machine.md) renders
+DevFlow and DevFlow Boot as state machines, and
 [`references/hk-builtins.md`](references/hk-builtins.md) catalogs `hk`'s
 builtin linters and formatters.
 
@@ -81,7 +82,7 @@ before work can start, and how reliably the rest can be found from there.
 
 Project initialisation is **not a journey**. There is no actor, and nothing an
 end-to-end test could assert. To number it J1 would offset every project's
-journeys by an artifact of the method.
+journeys by an artifact of DevFlow.
 
 It consumes the defaults and produces records:
 
@@ -124,7 +125,7 @@ it, or find out why nothing was routed to it.
 
 ## The five tool roles
 
-The method needs five jobs done and does not care what does them. Name the tools
+DevFlow needs five jobs done and does not care what does them. Name the tools
 once, in [`CLAUDE.md`](../template/CLAUDE.md). Record why in ADR 0002.
 
 | Role | Has to provide |
@@ -155,10 +156,10 @@ The version uses semantic versioning, *major.minor.patch*:
 | **Patch** | The release fixes an error and adds nothing |
 
 The line between major and minor is a judgement. The test: does a project that
-ignores the release still follow the method as written?
+ignores the release still follow DevFlow as written?
 
-`teamwork-init` has a version of its own, in its package metadata. It changes
-when the tool changes, and it does not follow the process version.
+DevFlow Boot (`teamwork-init`) has a version of its own, in its package metadata. It changes
+when `boot/` changes, and it does not follow the process version.
 
 ## What each file arrives carrying
 
@@ -168,7 +169,7 @@ when the tool changes, and it does not follow the process version.
 |---|---|
 | [`CLAUDE.md`](../template/CLAUDE.md) | The profile, the conventions, the eight-step loop |
 | [`docs/README.md`](../template/docs/README.md) | The index, the routing map, the two session modes |
-| [`docs/dev-process.md`](../template/docs/dev-process.md) | The method, the dials, and the evidence behind each claim |
+| [`docs/dev-process.md`](../template/docs/dev-process.md) | DevFlow, the dials, and the evidence behind each claim |
 | [`docs/design-notes.md`](../template/docs/design-notes.md) | Engineering rules that generalise, marked `[inherited]` |
 | [`docs/glossary.md`](../template/docs/glossary.md) | The vocabulary of the work itself |
 | [`docs/adr/`](../template/docs/adr/) | Lifecycle, sections, the template, and ADRs 0001–0002 |
@@ -206,7 +207,7 @@ conditions are escalation triggers in ADR 0001.
 deleted on purpose — twice, findings survived only because somebody looked before
 running `rm`. It has one now, and residue fitting no category routes to the
 process loop rather than merely being noted. It is also **committed rather than
-ignored**, since the method's own axiom is that context outside the repository
+ignored**, since DevFlow's own axiom is that context outside the repository
 does not exist.
 
 **There was no journey template**, so every journey document reinvented its shape.

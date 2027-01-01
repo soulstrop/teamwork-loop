@@ -7,7 +7,7 @@ document links rather than repeats. It is a living summary and will churn as
 journeys land. The ADRs are the durable record. **When the two disagree, the ADRs
 are right and this document is stale.**
 
-*A note on what this document is for. In the project this method came from, the
+*A note on what this document is for. In the project DevFlow came from, the
 architecture document was the largest in the set. It was first read substantively
 at minute 47 of a journey, to update it, not to consult it. That may mean its
 job is narrower than its size, or it may mean that journey extended an area

@@ -60,5 +60,5 @@ must do.
 Development goes one journey at a time rather than one layer at a time. Each
 journey starts with a failing end-to-end test that defines done. It ends when
 what it taught goes back into the plan. The loop is in [`CLAUDE.md`](CLAUDE.md),
-and the reasoning behind the method is in
+and the reasoning behind DevFlow is in
 [`docs/dev-process.md`](docs/dev-process.md).

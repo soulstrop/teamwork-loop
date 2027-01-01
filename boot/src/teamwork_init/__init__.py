@@ -1,4 +1,4 @@
-"""teamwork-init — step 0 of the framework, as a wizard."""
+"""DevFlow Boot (teamwork-init) — Step 0 of teamwork-loop."""
 
 __all__ = ["__version__"]
 

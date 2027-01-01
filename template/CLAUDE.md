@@ -222,7 +222,7 @@ today:
 
 ## 10. This codebase
 
-*Everything above is the method. What follows is this repository, and it is empty
+*Everything above is DevFlow. What follows is this repository, and it is empty
 until there is something true to put in it. Keep it to what has to be in hand
 before touching code — the shape, the directions, the refusals.*
 
