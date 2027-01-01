@@ -26,6 +26,7 @@ HOUSE_PRIOR = {
     "toolchain_manager": "mise",
     "environment_manager": "mise",
     "dependency_manager": "uv",
+    "lint_and_hooks": "hk",
     "language": "Python",
     "secrets": "fnox",
 }
@@ -35,6 +36,7 @@ ROLE_LABELS = {
     "toolchain_manager": "Toolchain manager",
     "environment_manager": "Environment manager",
     "dependency_manager": "Dependency manager",
+    "lint_and_hooks": "Lint and hook runner",
 }
 
 
@@ -109,6 +111,7 @@ class Answers:
     toolchain_manager: str = HOUSE_PRIOR["toolchain_manager"]
     environment_manager: str = HOUSE_PRIOR["environment_manager"]
     dependency_manager: str = HOUSE_PRIOR["dependency_manager"]
+    lint_and_hooks: str = HOUSE_PRIOR["lint_and_hooks"]
     language: str = HOUSE_PRIOR["language"]
     secrets: str = HOUSE_PRIOR["secrets"]
     departure_reason: str = ""
@@ -135,6 +138,7 @@ class Answers:
             "toolchain_manager": self.toolchain_manager,
             "environment_manager": self.environment_manager,
             "dependency_manager": self.dependency_manager,
+            "lint_and_hooks": self.lint_and_hooks,
             "language": self.language,
             "secrets": self.secrets,
         }

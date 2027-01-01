@@ -65,6 +65,7 @@ def test_a_rendered_project_carries_the_answers(production, catalogue):
     assert "**Kind:** production." in claude
     assert "*(unset)*" not in claude
     assert "| `mise run ship` |" in claude
+    assert "| Lint and hook runner | hk |" in claude
     assert "It owes whoever is on shift" in claude
     assert f"**Process:** {catalogue.process_version} — " in claude
 
@@ -79,6 +80,8 @@ def test_a_rendered_project_carries_the_answers(production, catalogue):
 
     adr2 = (project / "docs/adr/0002-tooling-roles.md").read_text()
     assert "House default unchanged" in adr2
+    assert "hk for linting, formatting and git hooks" in adr2
+    assert "hk-builtins.md" in adr2
     assert "*(what this project chose)*" not in adr2
 
     index = (project / "docs/adr/README.md").read_text()
@@ -137,6 +140,21 @@ def test_departing_from_a_prior_without_a_reason_leaves_the_prompt(tmp_path, cat
             / "CLAUDE.md"
         ).read_text()
     )
+
+
+def test_departing_from_hk_records_the_departure_and_omits_builtins_note(tmp_path, catalogue):
+    answers = Answers(
+        name="Spike",
+        destination=tmp_path / "spike",
+        lint_and_hooks="pre-commit",
+        git_init=False,
+    )
+    project = create(answers, catalogue).project
+    claude = (project / "CLAUDE.md").read_text()
+    adr = (project / "docs/adr/0002-tooling-roles.md").read_text()
+    assert "| Lint and hook runner | pre-commit |" in claude
+    assert "hk → pre-commit for the lint and hook runner" in " ".join(adr.split())
+    assert "hk-builtins.md" not in adr
 
 
 def test_pruning_deletes_the_documents_and_leaves_no_dangling_link(tmp_path, catalogue):

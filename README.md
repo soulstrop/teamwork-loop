@@ -50,6 +50,10 @@ and what each file arrives carrying.
 **[ROADMAP.md](ROADMAP.md)** — what is left to build for the framework itself,
 including the 2.0 bring-your-own-tracker release.
 
+**[hk-builtins.md](hk-builtins.md)** — reference guide to `hk`'s builtin
+linters and formatters, paired with the toolchain prior in
+[`defaults/toolchain.md`](defaults/toolchain.md).
+
 ## Licence
 
 `template/` is public domain (CC0), so a project built from it owes nothing for

@@ -56,7 +56,7 @@ that conversation are this document's *Options considered*.
 | # | Decision | Status |
 |---|---|---|
 | [0001](0001-what-kind-of-project-this-is.md) | What kind of project this is, and the bar that follows | proposed |
-| [0002](0002-tooling-roles.md) | What fills the four tool roles, and what the gate covers | proposed |
+| [0002](0002-tooling-roles.md) | What fills the five tool roles, and what the gate covers | proposed |
 
 The first two arrive with the project and are written at step 0. Everything after
 them is earned.

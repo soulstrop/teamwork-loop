@@ -4,7 +4,7 @@
 
 `main` is the roadmap-and-handoff method. One item stands between `main` and
 **1.0**: tag it.
-Release **2.0** turns the issue tracker into a fifth tool role — bring your own, with
+Release **2.0** turns the issue tracker into a sixth tool role — bring your own, with
 beads as the default — and is not started.
 
 This document is what is left to build *for the framework itself*. The roadmap a
@@ -20,7 +20,7 @@ items, and a per-journey handoff holds the burn-down. No tracker is needed.
 |---|---|---|
 | 1.1 | **Move `routing-and-sweep-spec.md` out of the template** to `design/2.0/`, and drop its references in `template/docs/README.md`, `template/docs/dev-process.md` and `USING-THIS-FRAMEWORK.md` | done |
 | 1.2 | **Record the process version in generated projects** — a `**Process:** 1.0.0` line in the template's `CLAUDE.md`, carried by both a manual copy and `teamwork-init`, and checked by `verify`. Versioning is in [`USING-THIS-FRAMEWORK.md`](USING-THIS-FRAMEWORK.md#versions) | done |
-| 1.3 | **Tag `v1.0.0`** on `main`, after `ste` merges, once `ship` is green | next |
+| 1.3 | **Tag `v1.0.0`** on `main`, once `ship` is green | next |
 | 1.4 | **End each release with a clean-up and a layer pass** — a clean-up list in the roadmap for residue too small for a journey, worked as one unit after the last journey. Then simplification by layer. Step 8 closes each | done |
 
 1.4 came in after 1.3 was numbered, from a process finding. Numbers do not move,
@@ -34,7 +34,7 @@ way they already name commands, so the tracker can change without a rewrite.
 
 | # | Item | Depends on |
 |---|---|---|
-| 2.1 | **The tracker contract** — the issue tracker as a fifth role in ADR 0002, with the capabilities any tracker must provide: stable citable IDs, parent and child, dependencies with a ready query, deferral carrying *what would change the answer*, notes, cheap cold-session access, and optionally export | — |
+| 2.1 | **The tracker contract** — the issue tracker as a sixth role in ADR 0002, with the capabilities any tracker must provide: stable citable IDs, parent and child, dependencies with a ready query, deferral carrying *what would change the answer*, notes, cheap cold-session access, and optionally export | — |
 | 2.2 | **Reword the axiom** to *context not reachable from the repository does not exist*, wherever it is stated or argued from, and say in the release notes that this loosens it | 2.1 |
 | 2.3 | **Tracker task names** — the vocabulary documents use (`ready`, `file`, `defer`, `note`, `close`, …) and where it is defined | 2.1 |
 | 2.4 | **The beads adapter** — task names mapped to `bd`, how it meets the contract, and the JSONL export committed with a gate check that it is current | 2.3, decision A |
@@ -43,7 +43,7 @@ way they already name commands, so the tracker can change without a rewrite.
 | 2.7 | **The roadmap shrinks** to *where we are* and each release's goal, with the journey tables generated from the tracker | 2.4, decision B |
 | 2.8 | **`teamwork-init` asks for the tracker** and renders its adapter into the project | 2.4 |
 | 2.9 | **A second adapter**, rough is enough — the test of whether the contract is right | 2.4, decision C |
-| 2.10 | **Five roles, not four**, in `USING-THIS-FRAMEWORK.md` and `README.md` | 2.1 |
+| 2.10 | **Six roles, not five**, in `USING-THIS-FRAMEWORK.md` and `README.md` | 2.1 |
 | 2.11 | **Migration guide, 1.0 to 2.0** | 2.5, 2.6, 2.7 |
 
 **Ordering.** 2.1 comes first because every other item is written against the

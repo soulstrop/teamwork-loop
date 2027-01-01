@@ -12,6 +12,7 @@ what is left to build is [`ROADMAP.md`](ROADMAP.md).
 | `defaults/` | Standing priors, read at step 0 and cited by a project's ADRs. Never copied | CC BY-SA |
 | `tool/` | `teamwork-init`, the wizard that renders `template/` | AGPL |
 | `design/` | Inputs to a future release — ideas, not specifications | CC BY-SA |
+| `hk-builtins.md` | Reference catalog of `hk` builtin linters and formatters, linked from `defaults/toolchain.md` | CC BY-SA |
 
 The licence by path is in [`LICENSE.md`](LICENSE.md). Contributions come under
 [`CLA.md`](CLA.md).

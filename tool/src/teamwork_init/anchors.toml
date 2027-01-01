@@ -62,6 +62,12 @@ find = "| Dependency manager | *(unset)* |"
 
 [[anchor]]
 file = "CLAUDE.md"
+render = "role_row"
+arg = "lint_and_hooks"
+find = "| Lint and hook runner | *(unset)* |"
+
+[[anchor]]
+file = "CLAUDE.md"
 render = "task_row"
 arg = "check"
 find = "| `check` | The fast lane: lint, types, fast tests — while working | *(unset)* |"
@@ -141,4 +147,4 @@ find = "| [0001](0001-what-kind-of-project-this-is.md) | What kind of project th
 file = "docs/adr/README.md"
 render = "index_status"
 arg = "0002"
-find = "| [0002](0002-tooling-roles.md) | What fills the four tool roles, and what the gate covers | proposed |"
+find = "| [0002](0002-tooling-roles.md) | What fills the five tool roles, and what the gate covers | proposed |"
