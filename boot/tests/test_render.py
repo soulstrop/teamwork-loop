@@ -8,6 +8,7 @@ import pytest
 
 from teamwork_init import anchors
 from teamwork_init import catalogue as catalogue_module
+from teamwork_init import verify as verify_module
 from teamwork_init.links import link_problems
 from teamwork_init.model import (
     Answers,
@@ -42,6 +43,10 @@ def production(tmp_path: Path, catalogue) -> Answers:
         ),
         git_init=False,
     )
+
+
+def test_verify_passes_on_the_framework_checkout(catalogue):
+    assert verify_module.run(catalogue) == 0
 
 
 def test_the_anchors_all_resolve_against_the_template(catalogue):
@@ -81,7 +86,7 @@ def test_a_rendered_project_carries_the_answers(production, catalogue):
     adr2 = (project / "docs/adr/0002-tooling-roles.md").read_text()
     assert "House default unchanged" in adr2
     assert "hk for linting, formatting and git hooks" in adr2
-    assert "hk-builtins.md" in adr2
+    assert "devflow/references/hk-builtins.md" in adr2
     assert "*(what this project chose)*" not in adr2
 
     index = (project / "docs/adr/README.md").read_text()
@@ -154,7 +159,7 @@ def test_departing_from_hk_records_the_departure_and_omits_builtins_note(tmp_pat
     adr = (project / "docs/adr/0002-tooling-roles.md").read_text()
     assert "| Lint and hook runner | pre-commit |" in claude
     assert "hk → pre-commit for the lint and hook runner" in " ".join(adr.split())
-    assert "hk-builtins.md" not in adr
+    assert "devflow/references/hk-builtins.md" not in adr
 
 
 def test_pruning_deletes_the_documents_and_leaves_no_dangling_link(tmp_path, catalogue):

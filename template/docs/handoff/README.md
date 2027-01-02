@@ -32,7 +32,7 @@ These files are **committed**, and deleted when the journey ships.
 
 That is a deliberate departure from the obvious arrangement. The argument for
 ignoring them is that they are disposable working state and the set holds no
-record of what used to be true. The argument that wins is the method's own axiom:
+record of what used to be true. The argument that wins is DevFlow's own axiom:
 **context that is not in the repository does not exist.** A collaborator can resume
 on another machine, in a fresh session, or in a cloud environment. There it
 cannot read an ignored file. So an ignored handoff is a resume aid that fails in

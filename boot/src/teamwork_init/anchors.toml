@@ -2,7 +2,7 @@
 # what each becomes once the wizard has an answer for it.
 #
 # `template/` stays byte-identical to what `cp -r` would give you, so the manual
-# path documented in USING-THIS-FRAMEWORK.md keeps working. The cost of that is
+# path documented in devflow/README.md keeps working. The cost of that is
 # that these strings are a copy of text living somewhere else, and a template
 # edit can break one silently — so `teamwork-init verify` asserts that every
 # anchor below occurs exactly once in the file it names, and the `check` task

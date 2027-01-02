@@ -75,8 +75,8 @@ def link_problems(root: Path, files: Iterable[Path] | None = None) -> list[str]:
 
 
 def framework_documents(root: Path) -> list[Path]:
-    """The markdown a framework checkout publishes: the root files and the four areas."""
+    """The markdown a framework checkout publishes: the root files and the three areas."""
     documents = list(root.glob("*.md"))
-    for area in ("template", "defaults", "design", "tool"):
+    for area in ("devflow", "template", "boot"):
         documents += [p for p in (root / area).rglob("*.md") if ".venv" not in p.parts]
     return documents

@@ -1,6 +1,6 @@
 """The records step 0 produces beyond the two that ship with the template.
 
-`defaults/README.md` says a default is either taken or departed from and the
+`devflow/defaults/README.md` says a default is either taken or departed from and the
 project's ADR records which. Two of the four defaults have no seeded ADR waiting
 for them — storage and the design system — so if the wizard asks the question it
 has to write the record, or the answer lives only in the wizard's memory, which
@@ -101,7 +101,7 @@ def _storage_adr(number: str, answers: Answers, catalogue: Catalogue) -> tuple[W
     )
 
     body = f"""
-*Written at step 0. The ladder this is taken against is `defaults/storage.md` in
+*Written at step 0. The ladder this is taken against is `devflow/defaults/storage.md` in
 the framework repository, which is deliberately not copied into a project — so
 this record cites it rather than restating it.*
 
@@ -208,10 +208,10 @@ somebody else's tokens has to be reskinned by whoever inherits it."""
     )
 
     citation = (
-        "House default unchanged — see `defaults/design-system.md` in the framework\n"
+        "House default unchanged — see `devflow/defaults/design-system.md` in the framework\n"
         "repository, which is deliberately not copied into a project."
         if house
-        else "The prior is `defaults/design-system.md` in the framework repository. The\n"
+        else "The prior is `devflow/defaults/design-system.md` in the framework repository. The\n"
         "boundary it describes is unchanged here; what differs is whose decisions sit\n"
         "behind the tokens."
     )
@@ -263,7 +263,7 @@ covers every use.
   conventions, or a component library that owns its visual decisions and exposes
   no tokens. Then the boundary is at the component rather than the token, and the
   rule needs restating for that shape rather than dropping
-- The remaining conditions are in `defaults/design-system.md` in the framework
+- The remaining conditions are in `devflow/defaults/design-system.md` in the framework
   repository
 """
     filename = f"{number}-how-design-decisions-are-intermediated.md"
@@ -272,7 +272,7 @@ covers every use.
 
 
 def _why_it_holds() -> str:
-    """The one sentence the wizard cannot write, in the shape `defaults/storage.md` asks for.
+    """The one sentence the wizard cannot write, shaped per `devflow/defaults/storage.md`.
 
     Its worked example is *"One process writes, under a million rows, ships inside
     the artifact"* — facts rather than an argument, because what makes the record

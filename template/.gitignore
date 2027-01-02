@@ -15,7 +15,7 @@
 
 # NOT ignored, deliberately:
 #
-#   docs/handoff/   — the method's axiom is that context not in the repository
+#   docs/handoff/   — DevFlow's axiom is that context not in the repository
 #                     does not exist. An ignored handoff is a resume aid that
 #                     fails in exactly the case it was written for: a fresh
 #                     session on another machine. It is deleted at step 8

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Before every commit: scan the staged changes for secrets with gitleaks, then
-# run `check` in tool/ — lint, verify (anchors, parsed tables, every link) and
+# run `check` in boot/ — lint, verify (anchors, parsed tables, every link) and
 # the tests. Enable once per clone with
 #   git config core.hooksPath .githooks
 # CI runs the full gate, `ship`, and the security checks on push and pull request.
@@ -15,4 +15,4 @@ else
   echo "pre-commit: gitleaks not found (run 'mise install' to install pinned tools)" >&2
   exit 1
 fi
-cd "$root/tool" && exec mise run check
+cd "$root/boot" && exec mise run check

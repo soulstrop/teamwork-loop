@@ -1,18 +1,16 @@
 # CLAUDE.md
 
 This repository is the teamwork-loop framework itself, not a project built with
-it. **Rules only** — the method is [`USING-THIS-FRAMEWORK.md`](USING-THIS-FRAMEWORK.md),
+it. **Rules only** — DevFlow is [`devflow/README.md`](devflow/README.md),
 what is left to build is [`ROADMAP.md`](ROADMAP.md).
 
 ## Layout
 
 | Path | What it is | Licence |
 |---|---|---|
+| `devflow/` | The development flow: guide, `GLOSSARY.md`, `defaults/` (standing priors, never copied), `state-machine.md`, `references/` (`hk-builtins.md`), and `design/` (future release drafts) | CC BY-SA |
 | `template/` | Copied wholesale into each new project. Its `CLAUDE.md` is that project's, not this repository's | CC0 |
-| `defaults/` | Standing priors, read at step 0 and cited by a project's ADRs. Never copied | CC BY-SA |
-| `tool/` | `teamwork-init`, the wizard that renders `template/` | AGPL |
-| `design/` | Inputs to a future release — ideas, not specifications | CC BY-SA |
-| `hk-builtins.md` | Reference catalog of `hk` builtin linters and formatters, linked from `defaults/toolchain.md` | CC BY-SA |
+| `boot/` | **DevFlow Boot** (`teamwork-init`), the TUI, headless scaffolder, and verifier for `template/` | AGPL |
 
 The licence by path is in [`LICENSE.md`](LICENSE.md). Contributions come under
 [`CLA.md`](CLA.md).
@@ -24,10 +22,10 @@ The licence by path is in [`LICENSE.md`](LICENSE.md). Contributions come under
   `docs/dev-process.md`.
 - **Template documents name tasks, not commands.** The project picks the tools.
 - **Text `teamwork-init` fills is anchored** in
-  `tool/src/teamwork_init/anchors.toml`. Change the anchor in the same commit as
+  `boot/src/teamwork_init/anchors.toml`. Change the anchor in the same commit as
   the template text it matches. The dial table in `template/docs/dev-process.md`
-  is parsed by the tool, so keep its shape.
-- **After any change, run `check` in `tool/`** — lint, the tests, and `verify`,
+  is parsed by DevFlow Boot, so keep its shape.
+- **After any change, run `check` in `boot/`** — lint, the tests, and `verify`,
   which also resolves every link and heading anchor in the checkout. After a
   rename, `check` lists the links to fix. Run `ship` before you tag a release.
   CI runs it on every push. The pre-commit hook runs `check` once a clone sets

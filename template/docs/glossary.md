@@ -18,7 +18,7 @@ constraint that still holds.
 |---|---|
 | [Words that mean different things in different places](#words-that-mean-different-things-in-different-places) | Check here first |
 | [The domain](#the-domain) | This project's own words |
-| [Words about the work](#words-about-the-work-not-the-system) | Seeded with the method's |
+| [Words about the work](#words-about-the-work-not-the-system) | Seeded with DevFlow's |
 | [Names considered and rejected](#names-considered-and-rejected) | And why |
 | [Deliberately unnamed](#deliberately-unnamed) | Gaps not being filled yet |
 
@@ -91,7 +91,45 @@ appended to. See [`handoff/README.md`](handoff/README.md).
 **Step 0.** Project initialisation. Not a journey: no actor, and nothing an E2E
 could assert. Produces the first ADRs and the filled-in `CLAUDE.md`.
 
-**Dial.** A part of the method that varies with the kind of project rather than
+**DevFlow.** The journey-by-journey development flow this document set
+implements — the rules in [`CLAUDE.md`](../CLAUDE.md), the reasoning in
+[`dev-process.md`](dev-process.md), and the supporting lifecycle documents.
+
+**Project kind.** One of the four quality-bar profiles recorded in
+[ADR 0001](adr/0001-what-kind-of-project-this-is.md) — `spike`, `learning`,
+`on spec`, or `production` — which sets the defaults in the dial table.
+
+**Escalation trigger.** A condition in
+[ADR 0001](adr/0001-what-kind-of-project-this-is.md#reconsider-this-if) marking
+when a project has quietly become a higher-rigour kind and its dials must be
+revisited.
+
+**Standing prior.** A default brought to Step 0 from the framework repository
+rather than decided from scratch, cited in an ADR as taken unchanged or departed
+from with a reason.
+
+**Five tool roles.** The named jobs in
+[ADR 0002](adr/0002-tooling-roles.md): task runner, toolchain manager,
+environment manager, dependency manager, and **lint and hook runner** (one
+runner driving linters, formatters, and git hooks across development,
+pre-commit, and the gate).
+
+**Fast lane.** The `check` task — lint, types, and fast tests run continuously
+while working, before invoking **the gate** (`ship`).
+
+**Cold start.** Entering a repository with no prior session memory, relying only
+on committed artifacts.
+
+**Planning mode / Implementation mode.** The two session scopes and context
+budgets defined in [`README.md`](README.md#two-ways-in): planning works at
+meso/macro scale (roadmap, ADRs, sketches), implementation at micro scale (one
+journey and its handoff).
+
+**Conditional document.** A document in `docs/` that earns its place only when a
+stated condition holds (see [`README.md`](README.md#the-set)), and is otherwise
+omitted or deleted.
+
+**Dial.** A part of DevFlow that varies with the kind of project rather than
 being a rule. The dials, and what each kind sets them to, are in
 [`dev-process.md`](dev-process.md#the-dials-and-what-sets-them).
 

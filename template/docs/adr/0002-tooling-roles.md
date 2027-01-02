@@ -7,11 +7,11 @@
 
 *Written at step 0, after [ADR 0001](0001-what-kind-of-project-this-is.md) — the
 kind of project sets how much rigour these roles need. The Problem and the
-requirements are the method's. The Options and Decision are this project's.*
+requirements are DevFlow's. The Options and Decision are this project's.*
 
 ## Problem
 
-The method depends on five jobs, and does not care what does them. It does care
+DevFlow depends on five jobs, and does not care what does them. It does care
 that each is done by *something named*. The alternative in every case is a
 hand-built command that is correct on one machine.
 
